@@ -58,6 +58,7 @@ export function CheckoutClient({
   const [quoteError, setQuoteError] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
+  const [orderPlaced, setOrderPlaced] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
@@ -146,6 +147,7 @@ export function CheckoutClient({
         return;
       }
 
+      setOrderPlaced(true);
       clearCart();
       router.push(data.confirmationUrl);
     } catch {
@@ -156,6 +158,21 @@ export function CheckoutClient({
 
   const inputCls =
     "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-base text-[#0F0F0F] placeholder:text-[#0F0F0F]/45 focus:border-[#0F0F0F] focus:outline-none sm:text-[14px]";
+
+  if (orderPlaced) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+        <div className="rounded-[12px] border border-[#E5E5E5] bg-[#F7F7F7] p-8 text-center">
+          <h1 className="text-[28px] font-normal tracking-[-0.02em] text-[#0F0F0F]">
+            Order placed
+          </h1>
+          <p className="mt-2 text-[14.5px] text-[#0F0F0F]/65">
+            Loading your order confirmation...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (
