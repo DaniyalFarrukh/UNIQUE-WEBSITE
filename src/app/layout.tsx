@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { getPublicEnv } from "@/lib/env";
 import { getPublicStoreConfig } from "@/lib/storefront/queries";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
 export async function generateMetadata(): Promise<Metadata> {
-  const siteUrl = getPublicEnv().NEXT_PUBLIC_SITE_URL;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   let gscToken: string | null = null;
   try {
     const cfg = await getPublicStoreConfig();
@@ -36,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en">
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
         {children}
       </body>
