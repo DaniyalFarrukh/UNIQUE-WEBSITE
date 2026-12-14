@@ -30,37 +30,41 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  // 301 Redirects for changed product/page slugs on storefront GET requests
-  if (
-    request.method === "GET" &&
-    !pathname.startsWith("/admin") &&
-    !pathname.startsWith("/api") &&
-    !pathname.startsWith("/_next")
-  ) {
-    const { data: redirectRow } = await supabase
-      .from("url_redirects")
-      .select("target_path, status_code")
-      .eq("source_path", pathname)
-      .maybeSingle();
+  try {
+    // 301 Redirects for changed product/page slugs on storefront GET requests
+    if (
+      request.method === "GET" &&
+      !pathname.startsWith("/admin") &&
+      !pathname.startsWith("/api") &&
+      !pathname.startsWith("/_next")
+    ) {
+      const { data: redirectRow } = await supabase
+        .from("url_redirects")
+        .select("target_path, status_code")
+        .eq("source_path", pathname)
+        .maybeSingle();
 
-    if (redirectRow?.target_path) {
-      const target = request.nextUrl.clone();
-      target.pathname = redirectRow.target_path;
-      return NextResponse.redirect(target, redirectRow.status_code || 301);
+      if (redirectRow?.target_path) {
+        const target = request.nextUrl.clone();
+        target.pathname = redirectRow.target_path;
+        return NextResponse.redirect(target, redirectRow.status_code || 301);
+      }
     }
-  }
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    if (!user) {
-      const loginUrl = request.nextUrl.clone();
-      loginUrl.pathname = "/admin/login";
-      loginUrl.searchParams.set("next", pathname);
-      return NextResponse.redirect(loginUrl);
+    if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
+      if (!user) {
+        const loginUrl = request.nextUrl.clone();
+        loginUrl.pathname = "/admin/login";
+        loginUrl.searchParams.set("next", pathname);
+        return NextResponse.redirect(loginUrl);
+      }
     }
+  } catch {
+    // Fail open on storefront middleware errors so pages still render
   }
 
   return response;

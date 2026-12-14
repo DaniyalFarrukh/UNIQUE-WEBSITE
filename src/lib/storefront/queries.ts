@@ -58,35 +58,42 @@ export interface StorefrontShellData {
 }
 
 export async function getPublicStoreConfig(): Promise<PublicStoreConfig> {
-  const admin = createAdminSupabaseClient();
-  const { data } = await admin
-    .from("store_settings")
-    .select(
-      "store_name, support_email, support_phone, currency, shipping_rates, payment_methods, ga4_measurement_id, gsc_verification_token"
-    )
-    .eq("id", 1)
-    .maybeSingle();
+  try {
+    const admin = createAdminSupabaseClient();
+    const { data } = await admin
+      .from("store_settings")
+      .select(
+        "store_name, support_email, support_phone, currency, shipping_rates, payment_methods, ga4_measurement_id, gsc_verification_token"
+      )
+      .eq("id", 1)
+      .maybeSingle();
 
-  return {
-    storeName: data?.store_name || "Unique Scales",
-    supportEmail: data?.support_email || "support@example.com",
-    supportPhone: data?.support_phone || "",
-    currency: data?.currency || "PKR",
-    shippingRates: Array.isArray(data?.shipping_rates) ? data.shipping_rates : [],
-    paymentMethods: (data?.payment_methods as PublicStoreConfig["paymentMethods"]) || {},
-    ga4MeasurementId: data?.ga4_measurement_id ?? null,
-    gscVerificationToken: data?.gsc_verification_token ?? null,
-  };
+    return {
+      storeName: data?.store_name || "Unique Scales",
+      supportEmail: data?.support_email || "support@example.com",
+      supportPhone: data?.support_phone || "",
+      currency: data?.currency || "PKR",
+      shippingRates: Array.isArray(data?.shipping_rates) ? data.shipping_rates : [],
+      paymentMethods: (data?.payment_methods as PublicStoreConfig["paymentMethods"]) || {},
+      ga4MeasurementId: data?.ga4_measurement_id ?? null,
+      gscVerificationToken: data?.gsc_verification_token ?? null,
+    };
+  } catch (err) {
+    console.error("getPublicStoreConfig failed:", err);
+    return {
+      storeName: "Unique Scales",
+      supportEmail: "support@example.com",
+      supportPhone: "",
+      currency: "PKR",
+      shippingRates: [],
+      paymentMethods: {},
+      ga4MeasurementId: null,
+      gscVerificationToken: null,
+    };
+  }
 }
 
 export async function getSiteContentMap(keys: string[]) {
-  const supabase = await createServerSupabaseClient();
-  const { data } = await supabase
-    .from("site_content")
-    .select("key, slug, seo_title, seo_description, content")
-    .in("key", keys)
-    .eq("is_published", true);
-
   const map = new Map<
     string,
     {
@@ -97,8 +104,20 @@ export async function getSiteContentMap(keys: string[]) {
       content: Record<string, unknown>;
     }
   >();
-  for (const row of data ?? []) {
-    map.set(row.key, row);
+
+  try {
+    const supabase = await createServerSupabaseClient();
+    const { data } = await supabase
+      .from("site_content")
+      .select("key, slug, seo_title, seo_description, content")
+      .in("key", keys)
+      .eq("is_published", true);
+
+    for (const row of data ?? []) {
+      map.set(row.key, row);
+    }
+  } catch (err) {
+    console.error("getSiteContentMap failed:", err);
   }
   return map;
 }
@@ -150,22 +169,27 @@ export async function getStorefrontShellData(): Promise<StorefrontShellData> {
 }
 
 export async function getActiveProducts(): Promise<StorefrontProduct[]> {
-  const supabase = await createServerSupabaseClient();
-  const { data } = await supabase
-    .from("products")
-    .select("*, product_variants(*), product_media(*)")
-    .eq("status", "active")
-    .order("sort_order", { ascending: true });
+  try {
+    const supabase = await createServerSupabaseClient();
+    const { data } = await supabase
+      .from("products")
+      .select("*, product_variants(*), product_media(*)")
+      .eq("status", "active")
+      .order("sort_order", { ascending: true });
 
-  return ((data ?? []) as StorefrontProduct[]).map((p) => ({
-    ...p,
-    product_variants: [...(p.product_variants ?? [])].sort(
-      (a, b) => a.sort_order - b.sort_order
-    ),
-    product_media: [...(p.product_media ?? [])].sort(
-      (a, b) => a.sort_order - b.sort_order
-    ),
-  }));
+    return ((data ?? []) as StorefrontProduct[]).map((p) => ({
+      ...p,
+      product_variants: [...(p.product_variants ?? [])].sort(
+        (a, b) => a.sort_order - b.sort_order
+      ),
+      product_media: [...(p.product_media ?? [])].sort(
+        (a, b) => a.sort_order - b.sort_order
+      ),
+    }));
+  } catch (err) {
+    console.error("getActiveProducts failed:", err);
+    return [];
+  }
 }
 
 export async function getProductBySlug(slug: string): Promise<{
@@ -214,12 +238,17 @@ export async function getProductBySlug(slug: string): Promise<{
 }
 
 export async function getPublishedPage(key: string) {
-  const supabase = await createServerSupabaseClient();
-  const { data } = await supabase
-    .from("site_content")
-    .select("key, slug, seo_title, seo_description, content")
-    .eq("key", key)
-    .eq("is_published", true)
-    .maybeSingle();
-  return data;
+  try {
+    const supabase = await createServerSupabaseClient();
+    const { data } = await supabase
+      .from("site_content")
+      .select("key, slug, seo_title, seo_description, content")
+      .eq("key", key)
+      .eq("is_published", true)
+      .maybeSingle();
+    return data;
+  } catch (err) {
+    console.error("getPublishedPage failed:", err);
+    return null;
+  }
 }
