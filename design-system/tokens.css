@@ -3,6 +3,7 @@
   --bg-canvas: #FAFAFA;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F3F3F3;
+  --bg-muted: #EBEBEB;
   --bg-pill: rgba(238, 238, 238, 0.94);
 
   --text-primary: #202020;
@@ -14,8 +15,9 @@
   --color-brand-navy: #202020;
   --color-brand-navy-deep: #141414;
   --color-brand-soft: #EEEEEE;
-  --color-accent: #1D4ED8;
-  --color-accent-plum: #0EA5E9;
+  --color-brand-soft-bg: #F3F3F3;
+  --color-accent: #6784FE;
+  --color-accent-plum: #8372C2;
   --color-buy: #202020;
   --color-buy-hover: #363636;
   --color-buy-ink: #FFFFFF;
@@ -28,9 +30,11 @@
   --status-danger: #B42318;
 
   /* Typography */
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-card: 1.5rem;
-  --radius-hero: 1.75rem;
+  --font-sans: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-card: 0.375rem;
+  --radius-panel: 0.75rem;
+  --radius-button: 1rem;
+  --radius-hero: 0.75rem;
   --radius-pill: 9999px;
 
   /* Admin Chrome */
@@ -38,31 +42,42 @@
   --admin-sidebar: #FFFFFF;
   --admin-card: #FFFFFF;
   --admin-border: #E6E6E6;
+  --admin-ink: #202020;
   --admin-text-muted: #666666;
 }
 
-/* Storefront Blue & White Theme (Unique Scales) */
+/* Storefront Withings-Inspired Editorial & Precision Health Theme */
 .storefront-theme {
   --bg-canvas: #FFFFFF;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F2F6FC;
-  --bg-pill: rgba(234, 241, 251, 0.94);
+  --bg-tile: #F7F7F7;
+  --bg-beige: #F2EEEA;
+  --bg-beige-deep: #EAE6E0;
+  --bg-ice: #E1EDF5;
+  --bg-dark: #0F0F0F;
+  --bg-dark-elevated: #1A1A1A;
+  --bg-subtle: #F7F7F7;
+  --bg-muted: #EFEFEF;
+  --bg-pill: #EEF1FF;
 
-  --text-primary: #0F1E38;
-  --text-secondary: #334155;
-  --text-muted: #475569;
+  --text-primary: #0F0F0F;
+  --text-secondary: rgba(15, 15, 15, 0.72);
+  --text-muted: rgba(15, 15, 15, 0.56);
 
-  --color-brand: #1D4ED8;
-  --color-brand-hover: #1E40AF;
-  --color-brand-navy: #0F1E38;
-  --color-brand-navy-deep: #091326;
-  --color-brand-soft: #DBEAFE;
-  --color-accent: #1D4ED8;
-  --color-accent-plum: #0EA5E9;
-  --color-buy: #1D4ED8;
-  --color-buy-hover: #1E40AF;
+  --color-brand: #6784FE;
+  --color-brand-hover: #5570E0;
+  --color-brand-navy: #0F0F0F;
+  --color-brand-navy-deep: #000000;
+  --color-brand-soft: #DBE3FF;
+  --color-brand-soft-bg: #EEF1FF;
+  --color-accent: #6784FE;
+  --color-accent-plum: #8372C2;
+  --color-rose: #D671A2;
+  --color-buy: #6784FE;
+  --color-buy-hover: #5570E0;
   --color-buy-ink: #FFFFFF;
 
-  --border-subtle: #CBD9EE;
-  --border-strong: #94B0DA;
+  --border-subtle: #E5E5E5;
+  --border-strong: #C9C9C9;
+  --border-dark: #4E4E4E;
 }

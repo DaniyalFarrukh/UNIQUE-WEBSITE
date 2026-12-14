@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPublicEnv } from "@/lib/env";
 import {
   getProductBySlug,
   getPublicStoreConfig,
@@ -56,7 +55,10 @@ export default async function ProductPage({
     notFound();
   }
 
-  const siteUrl = getPublicEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
+    /\/$/,
+    ""
+  );
   const defaultVariant =
     product.product_variants.find((v) => v.is_default) ?? product.product_variants[0];
   const inStock =

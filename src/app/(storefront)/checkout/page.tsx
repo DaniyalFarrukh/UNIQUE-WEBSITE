@@ -11,15 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default async function CheckoutPage() {
-  const [config, supabase] = await Promise.all([
-    getPublicStoreConfig(),
-    createServerSupabaseClient(),
-  ]);
+  const config = await getPublicStoreConfig();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  let userEmail = "";
   let customer: {
     email: string;
     full_name: string;
@@ -27,18 +21,29 @@ export default async function CheckoutPage() {
     default_address: Record<string, string> | null;
   } | null = null;
 
-  if (user) {
-    const { data } = await supabase
-      .from("customers")
-      .select("email, full_name, phone, default_address")
-      .eq("auth_user_id", user.id)
-      .maybeSingle();
-    customer = data;
+  try {
+    const supabase = await createServerSupabaseClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    userEmail = user?.email || "";
+
+    if (user) {
+      const { data } = await supabase
+        .from("customers")
+        .select("email, full_name, phone, default_address")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+      customer = data;
+    }
+  } catch {
+    // Allow guest checkout view to render cleanly when auth/DB env is not configured
   }
 
   return (
     <CheckoutClient
-      initialEmail={customer?.email || user?.email || ""}
+      initialEmail={customer?.email || userEmail}
       initialName={customer?.full_name || ""}
       initialPhone={customer?.phone || ""}
       initialAddress={customer?.default_address ?? null}

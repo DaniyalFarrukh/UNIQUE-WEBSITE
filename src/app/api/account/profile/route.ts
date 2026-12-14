@@ -10,34 +10,38 @@ const profileUpdateSchema = z.object({
 });
 
 export async function GET() {
-  const supabase = await createServerSupabaseClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  try {
+    const supabase = await createServerSupabaseClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
-  if (!user) {
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const [{ data: customer }, { data: orders }] = await Promise.all([
+      supabase
+        .from("customers")
+        .select("id, email, full_name, phone, default_address")
+        .eq("auth_user_id", user.id)
+        .maybeSingle(),
+      supabase
+        .from("orders")
+        .select(
+          "id, order_number, payment_method, payment_status, fulfilment_status, tracking_number, total, currency, status, created_at, order_items(id, title_snapshot, variant_snapshot, quantity, line_total)"
+        )
+        .order("created_at", { ascending: false }),
+    ]);
+
+    return NextResponse.json({
+      user: { id: user.id, email: user.email },
+      customer,
+      orders: orders ?? [],
+    });
+  } catch {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-
-  const [{ data: customer }, { data: orders }] = await Promise.all([
-    supabase
-      .from("customers")
-      .select("id, email, full_name, phone, default_address")
-      .eq("auth_user_id", user.id)
-      .maybeSingle(),
-    supabase
-      .from("orders")
-      .select(
-        "id, order_number, payment_method, payment_status, fulfilment_status, tracking_number, total, currency, status, created_at, order_items(id, title_snapshot, variant_snapshot, quantity, line_total)"
-      )
-      .order("created_at", { ascending: false }),
-  ]);
-
-  return NextResponse.json({
-    user: { id: user.id, email: user.email },
-    customer,
-    orders: orders ?? [],
-  });
 }
 
 export async function PUT(request: Request) {

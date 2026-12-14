@@ -154,17 +154,22 @@ export function CheckoutClient({
     }
   };
 
+  const inputCls =
+    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] text-[#0F0F0F] placeholder:text-[#0F0F0F]/45 focus:border-[#0F0F0F] focus:outline-none";
+
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
-          <h1 className="text-2xl font-medium text-[var(--text-primary)]">Your cart is empty</h1>
-          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+        <div className="rounded-[12px] border border-[#E5E5E5] bg-[#F7F7F7] p-8 text-center">
+          <h1 className="text-[28px] font-normal tracking-[-0.02em] text-[#0F0F0F]">
+            Your cart is empty
+          </h1>
+          <p className="mt-2 text-[14.5px] text-[#0F0F0F]/65">
             Add a body composition scale or nutrition scale before checking out.
           </p>
           <Link
             href="/shop"
-            className="mt-6 inline-block rounded-lg bg-[var(--color-brand)] px-5 py-2.5 text-sm font-medium text-[#FFFFFF]"
+            className="mt-6 inline-block rounded-[16px] bg-[#6784FE] px-6 py-3 text-[14.5px] font-medium text-[#FFFFFF] hover:bg-[#5570E0]"
           >
             Browse scales
           </Link>
@@ -174,16 +179,16 @@ export function CheckoutClient({
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
         <div>
-          <h1 className="text-3xl font-medium tracking-tight text-[var(--text-primary)]">Checkout</h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <h1 className="text-[32px] font-normal tracking-[-0.02em] text-[#0F0F0F]">Checkout</h1>
+          <p className="mt-1 text-[14px] text-[#0F0F0F]/65">
             Guest checkout or signed-in order tracking. All prices calculated on the server.
           </p>
         </div>
         {!initialEmail && (
-          <Link href="/account" className="text-sm font-medium text-[var(--color-brand)] hover:underline">
+          <Link href="/account" className="text-[14px] font-medium text-[#6784FE] hover:underline">
             Have an account? Sign in
           </Link>
         )}
@@ -192,11 +197,11 @@ export function CheckoutClient({
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         <form onSubmit={handlePlaceOrder} className="min-w-0 space-y-6 lg:col-span-7">
           {/* Contact */}
-          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-            <h2 className="text-lg font-medium text-[var(--text-primary)]">Contact details</h2>
+          <section className="rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6">
+            <h2 className="text-[18px] font-medium text-[#0F0F0F]">Contact details</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="co-email" className="block text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="co-email" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                   Email for order updates
                 </label>
                 <input
@@ -205,11 +210,11 @@ export function CheckoutClient({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label htmlFor="co-phone" className="block text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="co-phone" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                   Mobile / WhatsApp number
                 </label>
                 <input
@@ -220,18 +225,18 @@ export function CheckoutClient({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="0300 1234567"
-                  className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                  className={inputCls}
                 />
               </div>
             </div>
           </section>
 
           {/* Shipping Address */}
-          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-            <h2 className="text-lg font-medium text-[var(--text-primary)]">Shipping address</h2>
+          <section className="rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6">
+            <h2 className="text-[18px] font-medium text-[#0F0F0F]">Shipping address</h2>
             <div className="mt-4 space-y-4">
               <div>
-                <label htmlFor="co-name" className="block text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="co-name" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                   Full name
                 </label>
                 <input
@@ -240,11 +245,11 @@ export function CheckoutClient({
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label htmlFor="co-line1" className="block text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="co-line1" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                   Street address
                 </label>
                 <input
@@ -253,11 +258,11 @@ export function CheckoutClient({
                   required
                   value={line1}
                   onChange={(e) => setLine1(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label htmlFor="co-line2" className="block text-xs font-medium text-[var(--text-secondary)]">
+                <label htmlFor="co-line2" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                   Apartment / landmark (optional)
                 </label>
                 <input
@@ -265,12 +270,12 @@ export function CheckoutClient({
                   type="text"
                   value={line2}
                   onChange={(e) => setLine2(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                  className={inputCls}
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label htmlFor="co-city" className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label htmlFor="co-city" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                     City
                   </label>
                   <input
@@ -279,11 +284,11 @@ export function CheckoutClient({
                     required
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                    className={inputCls}
                   />
                 </div>
                 <div>
-                  <label htmlFor="co-province" className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label htmlFor="co-province" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                     Province (optional)
                   </label>
                   <input
@@ -291,11 +296,11 @@ export function CheckoutClient({
                     type="text"
                     value={province}
                     onChange={(e) => setProvince(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                    className={inputCls}
                   />
                 </div>
                 <div>
-                  <label htmlFor="co-postal" className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label htmlFor="co-postal" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                     Postal code (optional)
                   </label>
                   <input
@@ -303,7 +308,7 @@ export function CheckoutClient({
                     type="text"
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+                    className={inputCls}
                   />
                 </div>
               </div>
@@ -311,23 +316,23 @@ export function CheckoutClient({
           </section>
 
           {/* Payment Method */}
-          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-            <h2 className="text-lg font-medium text-[var(--text-primary)]">Payment method</h2>
+          <section className="rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6">
+            <h2 className="text-[18px] font-medium text-[#0F0F0F]">Payment method</h2>
             <div className="mt-4 space-y-3">
               {codEnabled && (
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-[10px] border border-[#E5E5E5] bg-[#F7F7F7] p-4 has-[:checked]:border-[#0F0F0F]">
                   <input
                     type="radio"
                     name="paymentMethod"
                     checked={paymentMethod === "cod"}
                     onChange={() => setPaymentMethod("cod")}
-                    className="mt-1 accent-[var(--color-brand)]"
+                    className="mt-1 accent-[#6784FE]"
                   />
                   <div>
-                    <p className="text-sm font-medium text-[var(--text-primary)]">
+                    <p className="text-[14px] font-medium text-[#0F0F0F]">
                       {paymentMethods.cod?.label || "Cash on Delivery"}
                     </p>
-                    <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    <p className="mt-0.5 text-[12.5px] text-[#0F0F0F]/65">
                       {paymentMethods.cod?.instructions || "Pay in cash when your order arrives."}
                     </p>
                   </div>
@@ -335,19 +340,19 @@ export function CheckoutClient({
               )}
 
               {bankEnabled && (
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-[10px] border border-[#E5E5E5] bg-[#F7F7F7] p-4 has-[:checked]:border-[#0F0F0F]">
                   <input
                     type="radio"
                     name="paymentMethod"
                     checked={paymentMethod === "bank_transfer"}
                     onChange={() => setPaymentMethod("bank_transfer")}
-                    className="mt-1 accent-[var(--color-brand)]"
+                    className="mt-1 accent-[#6784FE]"
                   />
                   <div>
-                    <p className="text-sm font-medium text-[var(--text-primary)]">
+                    <p className="text-[14px] font-medium text-[#0F0F0F]">
                       {paymentMethods.bank_transfer?.label || "Bank Transfer"}
                     </p>
-                    <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    <p className="mt-0.5 text-[12.5px] text-[#0F0F0F]/65">
                       {paymentMethods.bank_transfer?.instructions ||
                         "Bank details appear after placing your order."}
                     </p>
@@ -360,7 +365,7 @@ export function CheckoutClient({
           {submitError && (
             <div
               role="alert"
-              className="rounded-xl border border-[#B91C1C]/30 bg-[#FEE2E2] px-4 py-3 text-sm text-[#B91C1C]"
+              className="rounded-[10px] border border-[#D93421]/30 bg-[#FEE2E2] px-4 py-3 text-[13.5px] text-[#D93421]"
             >
               {submitError}
             </div>
@@ -369,7 +374,7 @@ export function CheckoutClient({
           <button
             type="submit"
             disabled={submitting || quoteLoading || Boolean(quoteError)}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-buy)] px-6 py-3.5 text-sm font-semibold text-[var(--color-buy-ink)] transition-colors hover:bg-[var(--color-buy-hover)] disabled:cursor-not-allowed disabled:bg-[var(--bg-muted)] disabled:text-[var(--text-muted)]"
+            className="flex w-full items-center justify-center gap-2 rounded-[16px] bg-[#6784FE] px-6 py-4 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#5570E0] disabled:cursor-not-allowed disabled:bg-[#EFEFEF] disabled:text-[#0F0F0F]/45"
           >
             <Lock className="h-4 w-4" strokeWidth={1.5} />
             <span>{submitting ? "Placing order..." : "Place order"}</span>
@@ -377,27 +382,27 @@ export function CheckoutClient({
         </form>
 
         {/* Order Summary */}
-        <aside className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-5">
-          <h2 className="text-lg font-medium text-[var(--text-primary)]">Order summary</h2>
+        <aside className="min-w-0 rounded-[12px] border border-[#E5E5E5] bg-[#F7F7F7] p-6 lg:col-span-5">
+          <h2 className="text-[18px] font-medium text-[#0F0F0F]">Order summary</h2>
 
-          <ul className="mt-4 divide-y divide-[var(--border-subtle)]">
+          <ul className="mt-4 divide-y divide-[#E5E5E5]">
             {items.map((item) => (
-              <li key={item.variantId} className="flex items-center justify-between gap-4 py-3 text-sm">
+              <li key={item.variantId} className="flex items-center justify-between gap-4 py-3 text-[14px]">
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-[var(--text-primary)]">
+                  <p className="truncate font-medium text-[#0F0F0F]">
                     {item.title} × {item.quantity}
                   </p>
-                  <p className="text-xs text-[var(--text-muted)]">{item.variantTitle}</p>
+                  <p className="text-[12px] text-[#0F0F0F]/55">{item.variantTitle}</p>
                 </div>
-                <span className="shrink-0 font-medium tabular-nums text-[var(--text-primary)]">
+                <span className="shrink-0 font-medium tabular-nums text-[#0F0F0F]">
                   {formatPrice(item.unitPrice * item.quantity, currency)}
                 </span>
               </li>
             ))}
           </ul>
 
-          <form onSubmit={applyDiscount} className="mt-4 border-t border-[var(--border-subtle)] pt-4">
-            <label htmlFor="co-discount" className="block text-xs font-medium text-[var(--text-secondary)]">
+          <form onSubmit={applyDiscount} className="mt-4 border-t border-[#E5E5E5] pt-4">
+            <label htmlFor="co-discount" className="block text-[12px] font-medium text-[#0F0F0F]/70">
               Discount code
             </label>
             <div className="mt-1.5 flex gap-2">
@@ -407,18 +412,18 @@ export function CheckoutClient({
                 value={discountInput}
                 onChange={(e) => setDiscountInput(e.target.value)}
                 placeholder="Enter code"
-                className="min-w-0 flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-sm uppercase text-[var(--text-primary)]"
+                className="min-w-0 flex-1 rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3 py-2 text-[14px] uppercase text-[#0F0F0F]"
               />
               <button
                 type="submit"
-                className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--color-brand)]"
+                className="rounded-[12px] border border-[#0F0F0F] bg-[#FFFFFF] px-4 py-2 text-[13.5px] font-medium text-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-[#FFFFFF]"
               >
                 Apply
               </button>
             </div>
-            {discountError && <p className="mt-1.5 text-xs text-[#B91C1C]">{discountError}</p>}
+            {discountError && <p className="mt-1.5 text-xs text-[#D93421]">{discountError}</p>}
             {quote?.discountCode && (
-              <div className="mt-2 flex items-center justify-between text-xs text-[var(--color-brand)]">
+              <div className="mt-2 flex items-center justify-between text-xs text-[#6784FE]">
                 <span>
                   Applied {quote.discountCode} ({quote.discountNote})
                 </span>
@@ -436,20 +441,18 @@ export function CheckoutClient({
             )}
           </form>
 
-          {quoteError && (
-            <p className="mt-4 text-xs text-[#B91C1C]">{quoteError}</p>
-          )}
+          {quoteError && <p className="mt-4 text-xs text-[#D93421]">{quoteError}</p>}
 
           {quote && (
-            <dl className="mt-5 space-y-2.5 border-t border-[var(--border-subtle)] pt-4 text-sm">
+            <dl className="mt-5 space-y-2.5 border-t border-[#E5E5E5] pt-4 text-[14px]">
               <div className="flex justify-between">
-                <dt className="text-[var(--text-secondary)]">Subtotal</dt>
-                <dd className="tabular-nums text-[var(--text-primary)]">
+                <dt className="text-[#0F0F0F]/70">Subtotal</dt>
+                <dd className="tabular-nums text-[#0F0F0F]">
                   {formatPrice(quote.subtotal, quote.currency)}
                 </dd>
               </div>
               {quote.discountAmount > 0 && (
-                <div className="flex justify-between text-[var(--color-brand)]">
+                <div className="flex justify-between text-[#6784FE]">
                   <dt>Discount ({quote.discountCode})</dt>
                   <dd className="tabular-nums">
                     -{formatPrice(quote.discountAmount, quote.currency)}
@@ -457,16 +460,16 @@ export function CheckoutClient({
                 </div>
               )}
               <div className="flex justify-between">
-                <dt className="text-[var(--text-secondary)]">{quote.shippingLabel}</dt>
-                <dd className="tabular-nums text-[var(--text-primary)]">
+                <dt className="text-[#0F0F0F]/70">{quote.shippingLabel}</dt>
+                <dd className="tabular-nums text-[#0F0F0F]">
                   {quote.shippingAmount === 0
                     ? "Free"
                     : formatPrice(quote.shippingAmount, quote.currency)}
                 </dd>
               </div>
-              <div className="flex justify-between border-t border-[var(--border-subtle)] pt-3 text-base font-semibold">
-                <dt className="text-[var(--text-primary)]">Total</dt>
-                <dd className="tabular-nums text-[var(--text-primary)]">
+              <div className="flex justify-between border-t border-[#E5E5E5] pt-3 text-[16px] font-medium">
+                <dt className="text-[#0F0F0F]">Total</dt>
+                <dd className="tabular-nums text-[#0F0F0F]">
                   {formatPrice(quote.total, quote.currency)}
                 </dd>
               </div>

@@ -44,7 +44,7 @@ export function AccountClient() {
     setLoading(true);
     try {
       const res = await fetch("/api/account/profile");
-      if (res.status === 401) {
+      if (!res.ok) {
         setUserEmail(null);
         setOrders([]);
         return;
@@ -56,6 +56,9 @@ export function AccountClient() {
       setLine1(data.customer?.default_address?.line1 ?? "");
       setCity(data.customer?.default_address?.city ?? "");
       setOrders(data.orders ?? []);
+    } catch {
+      setUserEmail(null);
+      setOrders([]);
     } finally {
       setLoading(false);
     }
@@ -138,9 +141,12 @@ export function AccountClient() {
     setOrders([]);
   };
 
+  const inputCls =
+    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none";
+
   if (loading) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-sm text-[var(--text-muted)]">
+      <div className="mx-auto max-w-3xl px-4 py-16 text-[14px] text-[#0F0F0F]/55">
         Loading account...
       </div>
     );
@@ -149,14 +155,14 @@ export function AccountClient() {
   if (!userEmail) {
     return (
       <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
-          <h1 className="text-2xl font-medium text-[var(--text-primary)]">
+        <div className="rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6 sm:p-8">
+          <h1 className="text-[28px] font-normal tracking-[-0.02em] text-[#0F0F0F]">
             {authMode === "signin" ? "Customer sign in" : "Create an account"}
           </h1>
-          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+          <p className="mt-2 text-[14px] text-[#0F0F0F]/70">
             Save your shipping details and view your order history. Guest orders can be looked up
             anytime on{" "}
-            <Link href="/track-order" className="text-[var(--color-brand)] underline">
+            <Link href="/track-order" className="text-[#6784FE] underline">
               Track Order
             </Link>
             .
@@ -164,7 +170,7 @@ export function AccountClient() {
 
           <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="acc-email" className="block text-xs font-medium text-[var(--text-secondary)]">
+              <label htmlFor="acc-email" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                 Email
               </label>
               <input
@@ -173,11 +179,11 @@ export function AccountClient() {
                 required
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm"
+                className={inputCls}
               />
             </div>
             <div>
-              <label htmlFor="acc-pass" className="block text-xs font-medium text-[var(--text-secondary)]">
+              <label htmlFor="acc-pass" className="block text-[12px] font-medium text-[#0F0F0F]/70">
                 Password
               </label>
               <input
@@ -187,18 +193,18 @@ export function AccountClient() {
                 minLength={8}
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm"
+                className={inputCls}
               />
             </div>
             {authError && (
-              <p role="alert" className="text-xs text-[#B91C1C]">
+              <p role="alert" className="text-xs text-[#D93421]">
                 {authError}
               </p>
             )}
             <button
               type="submit"
               disabled={authBusy}
-              className="w-full rounded-lg bg-[var(--color-brand)] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[var(--color-brand-hover)] disabled:opacity-60"
+              className="w-full rounded-[16px] bg-[#6784FE] px-5 py-3 text-[14.5px] font-medium text-[#FFFFFF] hover:bg-[#5570E0] disabled:opacity-60"
             >
               {authBusy
                 ? "Please wait..."
@@ -214,7 +220,7 @@ export function AccountClient() {
               setAuthMode(authMode === "signin" ? "signup" : "signin");
               setAuthError("");
             }}
-            className="mt-4 text-xs font-medium text-[var(--color-brand)] hover:underline"
+            className="mt-4 text-[13px] font-medium text-[#6784FE] hover:underline"
           >
             {authMode === "signin"
               ? "Need an account? Register"
@@ -226,16 +232,16 @@ export function AccountClient() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
+    <div className="mx-auto max-w-[1100px] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E5E5] pb-6">
         <div>
-          <h1 className="text-3xl font-medium text-[var(--text-primary)]">Account</h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">{userEmail}</p>
+          <h1 className="text-[32px] font-normal tracking-[-0.02em] text-[#0F0F0F]">Account</h1>
+          <p className="mt-1 text-[14px] text-[#0F0F0F]/60">{userEmail}</p>
         </div>
         <button
           type="button"
           onClick={handleSignOut}
-          className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--color-brand)]"
+          className="rounded-[16px] border border-[#0F0F0F] bg-[#FFFFFF] px-5 py-2 text-[14px] font-medium text-[#0F0F0F] hover:bg-[#0F0F0F] hover:text-[#FFFFFF]"
         >
           Sign out
         </button>
@@ -244,11 +250,11 @@ export function AccountClient() {
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         <form
           onSubmit={handleSaveProfile}
-          className="min-w-0 space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-5"
+          className="min-w-0 space-y-4 rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6 lg:col-span-5"
         >
-          <h2 className="text-lg font-medium text-[var(--text-primary)]">Profile & default address</h2>
+          <h2 className="text-[18px] font-medium text-[#0F0F0F]">Profile &amp; default address</h2>
           <div>
-            <label htmlFor="prof-name" className="block text-xs font-medium text-[var(--text-secondary)]">
+            <label htmlFor="prof-name" className="block text-[12px] font-medium text-[#0F0F0F]/70">
               Full name
             </label>
             <input
@@ -257,11 +263,11 @@ export function AccountClient() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-sm"
+              className={inputCls}
             />
           </div>
           <div>
-            <label htmlFor="prof-phone" className="block text-xs font-medium text-[var(--text-secondary)]">
+            <label htmlFor="prof-phone" className="block text-[12px] font-medium text-[#0F0F0F]/70">
               Phone
             </label>
             <input
@@ -269,11 +275,11 @@ export function AccountClient() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-sm"
+              className={inputCls}
             />
           </div>
           <div>
-            <label htmlFor="prof-line1" className="block text-xs font-medium text-[var(--text-secondary)]">
+            <label htmlFor="prof-line1" className="block text-[12px] font-medium text-[#0F0F0F]/70">
               Street address
             </label>
             <input
@@ -281,11 +287,11 @@ export function AccountClient() {
               type="text"
               value={line1}
               onChange={(e) => setLine1(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-sm"
+              className={inputCls}
             />
           </div>
           <div>
-            <label htmlFor="prof-city" className="block text-xs font-medium text-[var(--text-secondary)]">
+            <label htmlFor="prof-city" className="block text-[12px] font-medium text-[#0F0F0F]/70">
               City
             </label>
             <input
@@ -293,22 +299,22 @@ export function AccountClient() {
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 text-sm"
+              className={inputCls}
             />
           </div>
           <button
             type="submit"
-            className="rounded-lg bg-[var(--color-brand)] px-4 py-2 text-sm font-medium text-[#FFFFFF]"
+            className="rounded-[16px] bg-[#6784FE] px-5 py-2.5 text-[14px] font-medium text-[#FFFFFF] hover:bg-[#5570E0]"
           >
             Save profile
           </button>
-          {profileStatus && <p className="text-xs text-[var(--color-brand)]">{profileStatus}</p>}
+          {profileStatus && <p className="text-xs text-[#6784FE]">{profileStatus}</p>}
         </form>
 
-        <section className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-7">
-          <h2 className="text-lg font-medium text-[var(--text-primary)]">Order history</h2>
+        <section className="min-w-0 rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6 lg:col-span-7">
+          <h2 className="text-[18px] font-medium text-[#0F0F0F]">Order history</h2>
           {orders.length === 0 ? (
-            <p className="mt-4 text-sm text-[var(--text-muted)]">
+            <p className="mt-4 text-[14px] text-[#0F0F0F]/55">
               You have not placed any orders on this account yet.
             </p>
           ) : (
@@ -316,15 +322,15 @@ export function AccountClient() {
               {orders.map((ord) => (
                 <li
                   key={ord.id}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4"
+                  className="rounded-[8px] border border-[#E5E5E5] bg-[#F7F7F7] p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold text-[var(--text-primary)]">{ord.order_number}</span>
-                    <span className="font-medium tabular-nums text-[var(--text-primary)]">
+                    <span className="font-medium text-[#0F0F0F]">{ord.order_number}</span>
+                    <span className="font-medium tabular-nums text-[#0F0F0F]">
                       {formatPrice(ord.total, ord.currency)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs capitalize text-[var(--text-muted)]">
+                  <p className="mt-1 text-xs capitalize text-[#0F0F0F]/60">
                     {ord.fulfilment_status} · Payment: {ord.payment_status.replace("_", " ")}
                     {ord.tracking_number ? ` · Tracking: ${ord.tracking_number}` : ""}
                   </p>

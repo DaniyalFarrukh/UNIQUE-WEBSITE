@@ -1,15 +1,23 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
-import { motion } from "motion/react";
-import { formatPrice } from "@/lib/format";
+import { Activity, Cpu, Layers, Utensils } from "lucide-react";
 import type { StorefrontProduct } from "@/lib/storefront/queries";
-import { MotionCard } from "@/components/ui/motion-primitives";
-import { QuickAddButton } from "./QuickAddButton";
+import { ProductCard } from "./ProductCard";
 
-type CategoryFilter = "all" | "body" | "nutrition";
+type CategoryFilter = "all" | "body" | "segmental" | "nutrition";
 type SortOption = "featured" | "price_asc" | "price_desc";
+
+const FILTER_TABS: Array<{
+  id: CategoryFilter;
+  label: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+}> = [
+  { id: "all", label: "The range", icon: Layers },
+  { id: "body", label: "Body composition", icon: Activity },
+  { id: "segmental", label: "Handle for segmental", icon: Cpu },
+  { id: "nutrition", label: "Nutrition & food", icon: Utensils },
+];
 
 export function ShopCatalogClient({
   products,
@@ -27,7 +35,14 @@ export function ShopCatalogClient({
     const base =
       category === "all"
         ? products
-        : products.filter((p) => p.category === category);
+        : category === "segmental"
+          ? products.filter(
+              (p) =>
+                p.category === "body" &&
+                (p.story_template === "handle_edition" ||
+                  p.story_template === "pro_8_electrode")
+            )
+          : products.filter((p) => p.category === category);
 
     const copy = [...base];
     const priceOf = (p: StorefrontProduct) =>
@@ -45,15 +60,15 @@ export function ShopCatalogClient({
 
   return (
     <div>
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-center">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-          {(
-            [
-              { id: "all", label: "All scales" },
-              { id: "body", label: "Body composition" },
-              { id: "nutrition", label: "Nutrition" },
-            ] as const
-          ).map((tab) => {
+      {/* Withings-style Tab Bar with Icons & Bottom Active Underline */}
+      <div className="flex flex-col justify-between gap-4 border-b border-[#E5E5E5] lg:flex-row lg:items-center">
+        <div
+          className="flex flex-wrap items-center gap-x-7 gap-y-2"
+          role="group"
+          aria-label="Filter by category"
+        >
+          {FILTER_TABS.map((tab) => {
+            const Icon = tab.icon;
             const active = category === tab.id;
             return (
               <button
@@ -61,34 +76,28 @@ export function ShopCatalogClient({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(tab.id)}
-                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                className={`inline-flex items-center gap-2 border-b-2 pb-3.5 text-[14.5px] transition-colors ${
                   active
-                    ? "text-[#FFFFFF]"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                    ? "border-[#0F0F0F] font-medium text-[#0F0F0F]"
+                    : "border-transparent font-normal text-[#0F0F0F]/60 hover:text-[#0F0F0F]"
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="shop-filter-pill"
-                    transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-[var(--color-brand)]"
-                  />
-                )}
-                <span className="relative z-10">{tab.label}</span>
+                <Icon className="h-4 w-4" strokeWidth={1.5} />
+                <span>{tab.label}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="flex items-center gap-2">
-          <label htmlFor="shop-sort" className="text-sm text-[var(--text-muted)]">
+        <div className="mb-3 flex items-center gap-2.5 lg:mb-2">
+          <label htmlFor="shop-sort" className="text-[13px] text-[#0F0F0F]/55">
             Sort
           </label>
           <select
             id="shop-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--color-brand)] focus:outline-none"
+            className="rounded-[12px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2 text-[13.5px] text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none"
           >
             <option value="featured">Featured</option>
             <option value="price_asc">Price: low to high</option>
@@ -98,103 +107,29 @@ export function ShopCatalogClient({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-12 text-center">
-          <p className="text-base font-semibold text-[var(--text-primary)]">No scales match this filter</p>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
-            Switch back to all scales to view every available body and nutrition model.
+        <div className="mt-10 rounded-[12px] border border-[#E5E5E5] bg-[#F7F7F7] p-12 text-center">
+          <p className="text-[16px] font-medium text-[#0F0F0F]">No scales match this filter</p>
+          <p className="mt-1 text-[14px] text-[#0F0F0F]/60">
+            Switch back to the full range to view every available body and nutrition model.
           </p>
           <button
             type="button"
             onClick={() => setCategory("all")}
-            className="mt-5 rounded-lg bg-[var(--color-brand)] px-4 py-2 text-sm font-medium text-[#FFFFFF]"
+            className="mt-5 rounded-[16px] bg-[#6784FE] px-5 py-2.5 text-[14px] font-medium text-[#FFFFFF]"
           >
             Show all scales
           </button>
         </div>
       ) : (
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((product, idx) => {
-            const variant =
-              product.product_variants.find((v) => v.is_default) ??
-              product.product_variants[0];
-            const image =
-              product.product_media.find((m) => m.media_type === "image")?.url ??
-              "/placeholders/pro-8-electrode-front.svg";
-            const alt =
-              product.product_media[0]?.alt_text ||
-              `Image placeholder: ${product.title}`;
-            const inStock =
-              !variant?.track_inventory || (variant?.stock_quantity ?? 0) > 0;
-
-            return (
-              <MotionCard
-                key={product.id}
-                delay={idx * 0.06}
-                className="group flex flex-col overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[0_2px_14px_rgba(15,30,56,0.04)] transition-shadow hover:shadow-[0_10px_30px_rgba(29,78,216,0.1)]"
-              >
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="block border-b border-[var(--border-subtle)] bg-[#FFFFFF] p-6"
-                >
-                  <img
-                    src={image}
-                    alt={alt}
-                    className="aspect-square w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </Link>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="rounded-full bg-[var(--bg-pill)] px-3 py-1 font-semibold text-[var(--color-brand)]">
-                      {product.category === "body" ? "Body scale" : "Nutrition scale"}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-medium ${
-                        inStock
-                          ? "bg-[#ECFDF3] text-[#027A48]"
-                          : "bg-[#FEF2F2] text-[#B91C1C]"
-                      }`}
-                    >
-                      {inStock ? "In stock" : "Out of stock"}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-                    <Link href={`/products/${product.slug}`} className="hover:text-[var(--color-brand)]">
-                      {product.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {product.subtitle}
-                  </p>
-
-                  {variant && (
-                    <div className="mt-4 flex items-baseline gap-2.5">
-                      <span className="text-xl font-semibold tabular-nums text-[var(--color-brand)]">
-                        {formatPrice(variant.price, currency)}
-                      </span>
-                      {variant.compare_at_price &&
-                        Number(variant.compare_at_price) > Number(variant.price) && (
-                          <span className="text-sm tabular-nums text-[var(--text-muted)] line-through">
-                            {formatPrice(variant.compare_at_price, currency)}
-                          </span>
-                        )}
-                    </div>
-                  )}
-
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <QuickAddButton product={product} label="Quick add" />
-                    <Link
-                      href={`/products/${product.slug}`}
-                      className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-center text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--color-brand)]"
-                    >
-                      View details
-                    </Link>
-                  </div>
-                </div>
-              </MotionCard>
-            );
-          })}
+          {filtered.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              currency={currency}
+              surfaceTone="white"
+            />
+          ))}
         </div>
       )}
     </div>

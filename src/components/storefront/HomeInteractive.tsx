@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import type { StorefrontProduct } from "@/lib/storefront/queries";
 import { QuickAddButton } from "./QuickAddButton";
@@ -35,14 +35,16 @@ const GOALS = [
 export function ScaleSelectorHelper({
   products,
   currency,
+  variant = "white",
 }: {
   products: StorefrontProduct[];
   currency: string;
+  variant?: "white" | "beige";
 }) {
   const [selectedGoal, setSelectedGoal] = useState(GOALS[0].id);
   const currentGoal = GOALS.find((g) => g.id === selectedGoal) ?? GOALS[0];
   const matched = products.find((p) => p.slug === currentGoal.slug) ?? products[0];
-  const variant = matched?.product_variants[0];
+  const productVariant = matched?.product_variants[0];
   const image =
     matched?.product_media.find((m) => m.media_type === "image")?.url ??
     "/placeholders/pro-8-electrode-front.svg";
@@ -50,12 +52,19 @@ export function ScaleSelectorHelper({
   if (!matched) return null;
 
   return (
-    <div className="grid gap-8 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+    <div
+      className={`grid gap-8 rounded-[12px] border border-[#C9C9C9]/70 p-6 sm:p-10 lg:grid-cols-12 lg:items-center ${
+        variant === "beige" ? "bg-[#F2EEEA]" : "bg-[#FFFFFF]"
+      }`}
+    >
       <div className="min-w-0 lg:col-span-6">
-        <h2 className="text-2xl font-normal tracking-[-0.03em] text-[var(--text-primary)] sm:text-[28px]">
-          Which scale fits your routine
+        <p className="text-[11.5px] font-medium uppercase tracking-[0.13em] text-[#0F0F0F]/55">
+          Scale Finder
+        </p>
+        <h2 className="mt-2 text-[28px] font-normal leading-[1.15] tracking-[-0.02em] text-[#0F0F0F] sm:text-[34px]">
+          Let us help you find the scale that fits your life.
         </h2>
-        <p className="mt-2 text-sm text-[var(--text-secondary)]">
+        <p className="mt-2.5 text-[14.5px] text-[#0F0F0F]/70">
           Pick what you want to measure first. All three work with the Unique Health app.
         </p>
 
@@ -69,10 +78,10 @@ export function ScaleSelectorHelper({
                 role="radio"
                 aria-checked={active}
                 onClick={() => setSelectedGoal(goal.id)}
-                className={`w-full rounded-2xl border px-4 py-3.5 text-left text-sm transition-colors ${
+                className={`w-full rounded-[12px] border px-4 py-3.5 text-left text-[14px] transition-colors ${
                   active
-                    ? "border-[var(--color-brand)] bg-[var(--bg-subtle)] font-medium text-[var(--text-primary)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                    ? "border-[#0F0F0F] bg-[#0F0F0F] font-medium text-[#FFFFFF]"
+                    : "border-[#C9C9C9] bg-[#FFFFFF] text-[#0F0F0F]/80 hover:border-[#0F0F0F]"
                 }`}
               >
                 {goal.label}
@@ -82,29 +91,37 @@ export function ScaleSelectorHelper({
         </div>
       </div>
 
-      <div className="min-w-0 border-t border-[var(--border-subtle)] pt-6 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <img
-            src={image}
-            alt={matched.product_media[0]?.alt_text || matched.title}
-            className="h-40 w-full shrink-0 rounded-[20px] bg-[var(--bg-subtle)] object-contain p-3 sm:w-44"
-          />
+      <div className="min-w-0 border-t border-[#C9C9C9] pt-6 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div className="flex h-44 w-full shrink-0 items-center justify-center rounded-[6px] bg-[#F7F7F7] p-4 sm:w-48">
+            <img
+              src={image}
+              alt={matched.product_media[0]?.alt_text || matched.title}
+              className="h-full w-full object-contain"
+            />
+          </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs text-[var(--text-muted)]">Recommended match</p>
-            <h3 className="mt-1 text-xl font-normal tracking-[-0.02em] text-[var(--text-primary)]">{matched.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{currentGoal.reason}</p>
-            {variant && (
-              <p className="mt-3 inline-block rounded-full bg-[var(--bg-pill)] px-3.5 py-1 text-sm tabular-nums text-[var(--text-primary)]">
-                {formatPrice(variant.price, currency)}
+            <span className="inline-block rounded-[6px] bg-[#EEF1FF] px-2.5 py-1 text-[11.5px] font-medium text-[#6784FE]">
+              Recommended match
+            </span>
+            <h3 className="mt-2.5 text-[22px] font-normal tracking-[-0.02em] text-[#0F0F0F]">
+              {matched.title}
+            </h3>
+            <p className="mt-2 text-[14px] leading-relaxed text-[#0F0F0F]/70">
+              {currentGoal.reason}
+            </p>
+            {productVariant && (
+              <p className="mt-3 text-[16px] font-medium tabular-nums text-[#0F0F0F]">
+                {formatPrice(productVariant.price, currency)}
               </p>
             )}
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
-              <QuickAddButton product={matched} />
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <QuickAddButton product={matched} label="Find my scale · Add" />
               <Link
                 href={`/products/${matched.slug}`}
-                className="rounded-full bg-[var(--bg-pill)] px-5 py-2.5 text-sm font-normal text-[var(--text-primary)] transition-colors hover:bg-[#E2E2E2]"
+                className="rounded-[16px] border border-[#0F0F0F] bg-transparent px-5 py-2.5 text-[14px] font-medium text-[#0F0F0F] transition-colors hover:bg-[#0F0F0F] hover:text-[#FFFFFF]"
               >
-                Explore details
+                See details
               </Link>
             </div>
           </div>
@@ -116,13 +133,22 @@ export function ScaleSelectorHelper({
 
 export function FaqAccordion({
   items,
+  theme = "light",
 }: {
   items: Array<{ q: string; a: string }>;
+  theme?: "light" | "dark";
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const isDark = theme === "dark";
 
   return (
-    <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+    <div
+      className={`divide-y border-y ${
+        isDark
+          ? "divide-[#4E4E4E] border-[#4E4E4E]"
+          : "divide-[#E5E5E5] border-[#E5E5E5]"
+      }`}
+    >
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -131,15 +157,26 @@ export function FaqAccordion({
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 py-5 text-left text-[15px] font-normal text-[var(--text-primary)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
+              className={`flex w-full items-center justify-between gap-4 py-5 text-left text-[16px] font-normal transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6784FE] ${
+                isDark ? "text-[#FFFFFF]" : "text-[#0F0F0F]"
+              }`}
             >
               <span>{item.q}</span>
-              <ChevronDown
-                className={`h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-                strokeWidth={1.5}
-              />
+              {isOpen ? (
+                <Minus
+                  className={`h-4 w-4 shrink-0 ${
+                    isDark ? "text-[#FFFFFF]/70" : "text-[#0F0F0F]/70"
+                  }`}
+                  strokeWidth={1.5}
+                />
+              ) : (
+                <Plus
+                  className={`h-4 w-4 shrink-0 ${
+                    isDark ? "text-[#FFFFFF]/70" : "text-[#0F0F0F]/70"
+                  }`}
+                  strokeWidth={1.5}
+                />
+              )}
             </button>
             <AnimatePresence initial={false}>
               {isOpen && (
@@ -149,7 +186,9 @@ export function FaqAccordion({
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
                   style={{ willChange: "transform, opacity" }}
-                  className="pb-5 text-[14px] leading-relaxed text-[var(--text-secondary)]"
+                  className={`pb-5 text-[14.5px] leading-relaxed ${
+                    isDark ? "text-[#FFFFFF]/75" : "text-[#0F0F0F]/70"
+                  }`}
                 >
                   {item.a}
                 </motion.div>

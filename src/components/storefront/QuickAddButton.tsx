@@ -30,8 +30,8 @@ export function QuickAddButton({
     <motion.button
       type="button"
       disabled={outOfStock}
-      whileHover={outOfStock ? undefined : { scale: 1.02 }}
-      whileTap={outOfStock ? undefined : { scale: 0.96 }}
+      whileHover={outOfStock ? undefined : { scale: 1.015 }}
+      whileTap={outOfStock ? undefined : { scale: 0.97 }}
       transition={{ type: "spring", stiffness: 500, damping: 28 }}
       onClick={() =>
         addItem({
@@ -45,7 +45,7 @@ export function QuickAddButton({
           imageUrl: primaryImage,
         })
       }
-      className={`rounded-full bg-[var(--color-buy)] px-5 py-2.5 text-sm font-normal text-[var(--color-buy-ink)] transition-colors hover:bg-[var(--color-buy-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)] disabled:cursor-not-allowed disabled:bg-[var(--bg-subtle)] disabled:text-[var(--text-muted)] ${className}`}
+      className={`rounded-[16px] bg-[#6784FE] px-5 py-2.5 text-[14px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#5570E0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6784FE] disabled:cursor-not-allowed disabled:bg-[#EFEFEF] disabled:text-[#0F0F0F]/45 ${className}`}
     >
       {outOfStock ? "Out of stock" : label}
     </motion.button>

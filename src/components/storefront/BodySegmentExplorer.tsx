@@ -71,36 +71,37 @@ export function BodySegmentExplorer() {
 
   const zoneFill = (zone: BodySegmentId) => {
     if (activeSegment === "whole_body" || activeSegment === zone) {
-      return "var(--color-brand-soft)";
+      return "#DBE3FF";
     }
-    return "var(--bg-subtle)";
+    return "#F7F7F7";
   };
 
   const zoneStroke = (zone: BodySegmentId) => {
     if (activeSegment === "whole_body" || activeSegment === zone) {
-      return "var(--color-brand)";
+      return "#6784FE";
     }
-    return "var(--text-muted)";
+    return "#8A8A8A";
   };
 
   return (
     <section
       aria-labelledby="segmental-explorer-heading"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8"
+      className="rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6 sm:p-8"
     >
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#E5E5E5] pb-5 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-medium text-[var(--color-brand)]">
+          <p className="text-[11.5px] font-medium uppercase tracking-[0.13em] text-[#6784FE]">
             Interactive segmental view
           </p>
           <h2
             id="segmental-explorer-heading"
-            className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            className="mt-1.5 text-[24px] font-normal tracking-[-0.02em] text-[#0F0F0F]"
           >
             Inspect segmental metrics by body area
           </h2>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Hover or tap a body zone on the diagram to highlight its tracked metrics in the Unique Health app.
+          <p className="mt-1 text-[14px] text-[#0F0F0F]/70">
+            Hover or tap a body zone on the diagram to highlight its tracked metrics in the Unique
+            Health app.
           </p>
         </div>
 
@@ -114,10 +115,10 @@ export function BodySegmentExplorer() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveSegment(seg.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)] ${
+                className={`rounded-[12px] px-3.5 py-2 text-[12.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6784FE] ${
                   active
-                    ? "bg-[var(--color-brand)] text-[#FFFFFF]"
-                    : "bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    ? "bg-[#0F0F0F] text-[#FFFFFF]"
+                    : "bg-[#F7F7F7] text-[#0F0F0F]/70 hover:text-[#0F0F0F]"
                 }`}
               >
                 {seg.label}
@@ -128,7 +129,7 @@ export function BodySegmentExplorer() {
       </div>
 
       <div className="mt-6 grid items-center gap-8 lg:grid-cols-12">
-        <div className="flex flex-col items-center justify-center rounded-xl bg-[var(--bg-subtle)] p-6 lg:col-span-5">
+        <div className="flex flex-col items-center justify-center rounded-[8px] bg-[#F2EEEA] p-6 lg:col-span-5">
           <svg
             viewBox="0 0 240 320"
             className="h-72 w-full max-w-[240px]"
@@ -239,32 +240,32 @@ export function BodySegmentExplorer() {
             </g>
 
             {/* Scale platform baseline */}
-            <rect x="64" y="298" width="112" height="10" rx="5" fill="var(--text-primary)" fillOpacity="0.16" />
+            <rect x="64" y="298" width="112" height="10" rx="5" fill="#0F0F0F" fillOpacity="0.16" />
           </svg>
-          <p className="mt-3 text-xs text-[var(--text-muted)]">
+          <p className="mt-3 text-[12px] text-[#0F0F0F]/55">
             Not a medical device. Readings are estimates.
           </p>
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-xl border border-[var(--color-brand)]/25 bg-[var(--color-brand-soft-bg)]/60 p-5">
+          <div className="rounded-[8px] border border-[#6784FE]/30 bg-[#EEF1FF] p-5">
             <div className="flex items-center justify-between gap-4">
-              <h3 className="text-lg font-semibold text-[var(--text-primary)]">{current.label}</h3>
-              <span className="rounded-full bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium tabular-nums text-[var(--color-brand)]">
+              <h3 className="text-[18px] font-medium text-[#0F0F0F]">{current.label}</h3>
+              <span className="rounded-full bg-[#FFFFFF] px-3 py-1 text-[12px] font-medium tabular-nums text-[#6784FE]">
                 {current.metrics.length} highlighted metrics
               </span>
             </div>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">{current.summary}</p>
+            <p className="mt-1 text-[14px] text-[#0F0F0F]/75">{current.summary}</p>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {current.metrics.map((metric) => (
               <div
                 key={metric}
-                className="flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-sm font-medium text-[var(--text-primary)]"
+                className="flex items-center justify-between rounded-[8px] border border-[#E5E5E5] bg-[#F7F7F7] px-4 py-3 text-[14px] font-medium text-[#0F0F0F]"
               >
                 <span>{metric}</span>
-                <span className="h-2 w-2 rounded-full bg-[var(--color-brand)]" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-[#6784FE]" aria-hidden="true" />
               </div>
             ))}
           </div>

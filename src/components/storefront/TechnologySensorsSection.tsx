@@ -89,168 +89,156 @@ export function TechnologySensorsSection() {
   const activeTopic = topics.find((t) => t.id === activeId) ?? topics[0];
 
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid items-center gap-10 lg:grid-cols-12">
-        {/* Left: Interactive Selector Cards */}
-        <div className="min-w-0 lg:col-span-5">
-          <h2 className="text-[30px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--text-primary)] sm:text-[36px]">
-            Know what goes into every reading.
-          </h2>
-          <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)]">
-            Tap a topic to see how hardware and the app work together.
-          </p>
+    <section className="w-full bg-[#FFFFFF] py-16 sm:py-20">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          {/* Left: Interactive Selector Cards */}
+          <div className="min-w-0 lg:col-span-5">
+            <p className="text-[11.5px] font-medium uppercase tracking-[0.13em] text-[#0F0F0F]/55">
+              Hardware &amp; Software
+            </p>
+            <h2 className="mt-2 text-[32px] font-normal leading-[1.15] tracking-[-0.02em] text-[#0F0F0F] sm:text-[38px]">
+              Know what goes into every reading.
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#0F0F0F]/70">
+              Select a capability to see how our hardware and the Unique Health app work together.
+            </p>
 
-          <div className="mt-6 space-y-3">
-            {topics.map((topic) => {
-              const Icon = topic.icon;
-              const isActive = topic.id === activeId;
-              return (
-                <motion.button
-                  key={topic.id}
-                  type="button"
-                  onClick={() => setActiveId(topic.id)}
-                  whileHover={reducedMotion ? undefined : { x: 4 }}
-                  whileTap={reducedMotion ? undefined : { scale: 0.99 }}
-                  transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                  className={`relative flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-colors ${
-                    isActive
-                      ? "border-[var(--color-brand)] bg-[#FFFFFF] shadow-[0_10px_28px_rgba(29,78,216,0.12)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
-                  }`}
-                >
-                  <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                      isActive
-                        ? "bg-[var(--color-brand)] text-[#FFFFFF]"
-                        : "bg-[var(--bg-pill)] text-[var(--color-brand)]"
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" strokeWidth={2} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[15.5px] font-semibold text-[var(--text-primary)]">
-                      {topic.title}
-                    </p>
-                    <p className="mt-0.5 text-[13.5px] text-[var(--text-secondary)]">
-                      {topic.short}
-                    </p>
-                  </div>
-                  <span
-                    className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
-                      isActive
-                        ? "bg-[var(--color-brand)]"
-                        : "bg-[var(--border-strong)]"
-                    }`}
-                  />
-                </motion.button>
-              );
-            })}
-          </div>
-
-          <Link
-            href="/shop"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--color-brand)] px-6 py-3 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_6px_18px_rgba(29,78,216,0.22)] transition-colors hover:bg-[var(--color-brand-hover)]"
-          >
-            <span>Browse Products</span>
-            <ArrowRight className="h-4 w-4" strokeWidth={2} />
-          </Link>
-        </div>
-
-        {/* Right: Animated Visual Side Boxes */}
-        <div className="min-w-0 lg:col-span-7">
-          <div className="rounded-[28px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-6 shadow-[0_10px_32px_rgba(15,30,56,0.05)] sm:p-8">
-            {/* Animated Active Spotlight Card */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTopic.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl bg-[#0F1E38] p-5 text-[#FFFFFF] sm:p-6"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[12px] font-medium text-[#7DD3FC]">
-                    {activeTopic.badge}
-                  </span>
-                  <span className="text-[12px] font-semibold text-[#93C5FD]">
-                    {activeTopic.statLabel}:{" "}
-                    <strong className="text-[#FFFFFF]">
-                      {activeTopic.statValue}
-                    </strong>
-                  </span>
-                </div>
-                <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] sm:text-[21px]">
-                  {activeTopic.highlight}
-                </h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#CBD5E1]">
-                  {activeTopic.takeaway}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* 2x2 Visual Side Boxes */}
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {sideBoxes.map((box, idx) => {
-                const BoxIcon = box.icon;
+            <div className="mt-6 space-y-3">
+              {topics.map((topic) => {
+                const Icon = topic.icon;
+                const isActive = topic.id === activeId;
                 return (
-                  <motion.div
-                    key={box.title}
-                    initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    whileHover={
-                      reducedMotion
-                        ? undefined
-                        : {
-                            y: -4,
-                            transition: {
-                              type: "spring",
-                              stiffness: 340,
-                              damping: 24,
-                            },
-                          }
-                    }
-                    transition={{ duration: 0.35, delay: idx * 0.06 }}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[#FFFFFF] p-5 shadow-xs"
+                  <motion.button
+                    key={topic.id}
+                    type="button"
+                    onClick={() => setActiveId(topic.id)}
+                    whileHover={reducedMotion ? undefined : { x: 3 }}
+                    whileTap={reducedMotion ? undefined : { scale: 0.99 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className={`relative flex w-full items-center gap-4 rounded-[12px] border p-4 text-left transition-colors ${
+                      isActive
+                        ? "border-[#0F0F0F] bg-[#F7F7F7]"
+                        : "border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#C9C9C9]"
+                    }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <p className="text-[12.5px] font-semibold text-[var(--color-brand)]">
-                        {box.title}
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] transition-colors ${
+                        isActive
+                          ? "bg-[#6784FE] text-[#FFFFFF]"
+                          : "bg-[#EEF1FF] text-[#6784FE]"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15.5px] font-medium text-[#0F0F0F]">
+                        {topic.title}
                       </p>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg-pill)] text-[var(--color-brand)]">
-                        <BoxIcon className="h-4 w-4" strokeWidth={2} />
-                      </span>
+                      <p className="mt-0.5 text-[13.5px] text-[#0F0F0F]/65">
+                        {topic.short}
+                      </p>
                     </div>
-
-                    <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-3xl font-semibold tabular-nums tracking-[-0.03em] text-[var(--text-primary)]">
-                        {box.value}
-                      </span>
-                      <span className="text-[13px] font-medium text-[var(--text-muted)]">
-                        {box.unit}
-                      </span>
-                    </div>
-
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {box.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--text-secondary)]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </motion.div>
+                    <span
+                      className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
+                        isActive ? "bg-[#6784FE]" : "bg-[#C9C9C9]"
+                      }`}
+                    />
+                  </motion.button>
                 );
               })}
             </div>
 
-            <p className="mt-5 text-center text-[12px] text-[var(--text-muted)]">
-              Works with the Unique Health app · Independent store · Not a
-              medical device. Readings are estimates.
-            </p>
+            <Link
+              href="/shop"
+              className="mt-7 inline-flex items-center gap-2 rounded-[16px] bg-[#6784FE] px-6 py-3.5 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#5570E0]"
+            >
+              <span>Explore all scales</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+            </Link>
+          </div>
+
+          {/* Right: Editorial Panel */}
+          <div className="min-w-0 lg:col-span-7">
+            <div className="rounded-[12px] bg-[#F2EEEA] p-6 sm:p-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTopic.id}
+                  initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="rounded-[8px] bg-[#0F0F0F] p-6 text-[#FFFFFF]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-[6px] bg-[#EEF1FF]/15 px-2.5 py-1 text-[11.5px] font-medium text-[#9FB3DF]">
+                      {activeTopic.badge}
+                    </span>
+                    <span className="text-[12px] text-[#FFFFFF]/70">
+                      {activeTopic.statLabel}:{" "}
+                      <strong className="font-medium text-[#FFFFFF]">
+                        {activeTopic.statValue}
+                      </strong>
+                    </span>
+                  </div>
+                  <h3 className="mt-3.5 text-[20px] font-normal tracking-[-0.02em] sm:text-[22px]">
+                    {activeTopic.highlight}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#FFFFFF]/75">
+                    {activeTopic.takeaway}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {sideBoxes.map((box, idx) => {
+                  const BoxIcon = box.icon;
+                  return (
+                    <motion.div
+                      key={box.title}
+                      initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.35, delay: idx * 0.05 }}
+                      className="rounded-[8px] border border-[#C9C9C9]/60 bg-[#FFFFFF] p-5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <p className="text-[13px] font-medium text-[#0F0F0F]">
+                          {box.title}
+                        </p>
+                        <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#F7F7F7] text-[#0F0F0F]">
+                          <BoxIcon className="h-4 w-4" strokeWidth={1.5} />
+                        </span>
+                      </div>
+
+                      <div className="mt-3 flex items-baseline gap-2">
+                        <span className="text-[30px] font-normal tabular-nums tracking-[-0.02em] text-[#0F0F0F]">
+                          {box.value}
+                        </span>
+                        <span className="text-[13px] text-[#0F0F0F]/55">
+                          {box.unit}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {box.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-[6px] bg-[#F7F7F7] px-2.5 py-0.5 text-[11.5px] text-[#0F0F0F]/70"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              <p className="mt-5 text-center text-[12px] text-[#0F0F0F]/55">
+                Works with the Unique Health app · Independent store · Not a medical device. Readings are estimates.
+              </p>
+            </div>
           </div>
         </div>
       </div>

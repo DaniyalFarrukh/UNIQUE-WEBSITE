@@ -1,124 +1,105 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
-
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+import { motion, useReducedMotion } from "motion/react";
 
 export function GlowHorizonHero({
-  subheadline: _subheadline,
-  disclaimer: _disclaimer,
+  eyebrow = "YOUR DAILY WELLNESS COMPANION",
+  headline = "Measured daily, understood for life.",
+  subheadline = "Two 8-electrode body composition scales and a TFT smart food scale engineered for calm, daily tracking. Works with the Unique Health app.",
+  disclaimer = "Not a medical device. Readings are estimates.",
 }: {
+  eyebrow?: string;
+  headline?: string;
   subheadline?: string;
   disclaimer?: string;
 }) {
   const prefersReduced = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springConfig = { stiffness: 180, damping: 24, mass: 0.6 };
-  const smoothX = useSpring(mouseX, springConfig);
-  const smoothY = useSpring(mouseY, springConfig);
-
-  const bgX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const bgY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = true;
+    el.defaultMuted = true;
+    el.volume = 0;
+    el.play().catch(() => {
+      // Ignore autoplay restrictions
+    });
+  }, []);
 
   return (
-    <section
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative flex min-h-[540px] w-full flex-col justify-between overflow-hidden bg-[#071021] text-[#FFFFFF] sm:min-h-[600px] lg:min-h-[650px]"
-    >
-      {/* Full-Bleed Studio Hero Image with Subtle GPU Spring Parallax */}
-      <motion.div
+    <section className="relative flex min-h-[520px] w-full flex-col justify-center overflow-hidden bg-[#0F0F0F] pt-16 text-[#FFFFFF] md:aspect-video md:min-h-[480px] md:max-h-[100vh]">
+      {/* Silent Autoplaying 16:9 Hero Video Only */}
+      <div
         aria-hidden="true"
-        initial={prefersReduced ? false : { opacity: 0, scale: 1.06 }}
-        animate={{ opacity: 1, scale: 1.02 }}
-        transition={{ duration: 0.75, ease: EASE_OUT }}
-        style={{
-          x: prefersReduced ? 0 : bgX,
-          y: prefersReduced ? 0 : bgY,
-          willChange: "transform, opacity",
-        }}
-        className="pointer-events-none absolute inset-[-14px] z-0"
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center bg-[#0F0F0F]"
       >
-        <img
-          src="/hero-scale-studio.jpg"
-          alt="Unique Scale 8-electrode smart scale and body composition display"
-          className="h-full w-full object-cover object-right sm:object-center"
-        />
-        {/* Left-to-right gradient so white copy stays crisp while scale & app shine on the right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#071021]/92 via-[#071021]/60 to-transparent lg:via-[#071021]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071021]/80 via-transparent to-transparent sm:hidden" />
-      </motion.div>
+        <div className="relative h-full w-full overflow-hidden md:aspect-video md:h-full md:w-auto md:max-w-full">
+          <video
+            ref={videoRef}
+            src="/hero-video.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
+            aria-hidden="true"
+            className="absolute inset-[-2px] h-[calc(100%+4px)] w-[calc(100%+4px)] max-w-none object-cover md:object-contain"
+          />
 
-      {/* Left-Aligned Headline, Subtitle & Royal Blue SHOP NOW Button */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          {/* Soft side vignettes so 16:9 frame blends smoothly into #0F0F0F on ultrawide monitors */}
+          <div className="hidden md:block absolute inset-y-0 -left-1 w-28 bg-gradient-to-r from-[#0F0F0F] via-[#0F0F0F]/75 to-transparent" />
+          <div className="hidden md:block absolute inset-y-0 -right-1 w-28 bg-gradient-to-l from-[#0F0F0F] via-[#0F0F0F]/75 to-transparent" />
+        </div>
+
+        {/* Readability scrim for left-aligned copy */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F0F]/85 via-[#0F0F0F]/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F0F]/60 via-transparent to-[#0F0F0F]/25" />
+      </div>
+
+      {/* Editorial Withings Hero Content */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-start px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 360, damping: 28, mass: 0.7 }}
           style={{ willChange: "transform, opacity" }}
-          className="max-w-xl"
+          className="max-w-2xl"
         >
-          <h1 className="text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#FFFFFF] sm:text-[48px] lg:text-[54px]">
-            Reach Your Goals Faster with{" "}
-            <span className="text-[#60A5FA]">Unique Scale</span>
-          </h1>
-
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#CBD5E1] sm:text-[17px]">
-            Smart 8-electrode body composition and TFT nutrition insights to build muscle, track fat, and follow your progress over time.
+          <p className="text-[12px] font-medium uppercase tracking-[0.13em] text-[#FFFFFF]/80">
+            {eyebrow}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <motion.div
-              whileHover={prefersReduced ? undefined : { y: -2, scale: 1.03 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 500, damping: 24 }}
+          <h1 className="mt-4 text-[42px] font-normal leading-[1.08] tracking-[-0.02em] text-[#FFFFFF] sm:text-[56px] lg:text-[68px]">
+            {headline}
+          </h1>
+
+          <p className="mt-5 max-w-xl text-[15px] leading-[1.45] text-[#FFFFFF]/80 sm:text-[17px]">
+            {subheadline}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <Link
+              href="/shop"
+              className="inline-flex items-center justify-center rounded-[16px] bg-[#6784FE] px-6 py-3.5 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#5570E0]"
             >
-              <Link
-                href="/shop"
-                className="inline-block rounded-full bg-[var(--color-brand)] px-8 py-3.5 text-[14px] font-semibold tracking-wide text-[#FFFFFF] shadow-[0_10px_28px_rgba(29,78,216,0.45)] transition-colors hover:bg-[var(--color-brand-hover)]"
-              >
-                SHOP NOW
-              </Link>
-            </motion.div>
+              Start measuring today
+            </Link>
 
-            <span className="text-[12.5px] text-[#94A3B8]">
-              Works with the Unique Health app · Not a medical device. Readings are estimates.
-            </span>
+            <Link
+              href="/compare"
+              className="inline-flex items-center justify-center rounded-[16px] border border-[#FFFFFF]/70 bg-transparent px-6 py-3.5 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#0F0F0F]"
+            >
+              Compare scales
+            </Link>
           </div>
-        </motion.div>
-      </div>
 
-      {/* Bottom Spec Bar (clean hardware capabilities) */}
-      <div className="relative z-10 border-t border-[#FFFFFF]/10 bg-[#050B18]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3.5 text-[12.5px] font-medium tracking-wide text-[#CBD5E1] sm:px-6 lg:px-8">
-          <span>8-Electrode Dual-Frequency</span>
-          <span>57 Body Metrics</span>
-          <span>28 Food Nutrients</span>
-          <span>WiFi + Bluetooth Auto-Sync</span>
-          <span>Cash on Delivery &amp; Bank Transfer</span>
-        </div>
+          <p className="mt-5 text-[12px] text-[#FFFFFF]/65">{disclaimer}</p>
+        </motion.div>
       </div>
     </section>
   );

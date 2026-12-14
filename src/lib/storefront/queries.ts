@@ -5,6 +5,7 @@ import type {
   ProductRecord,
   ProductVariantRecord,
 } from "@/lib/types/database";
+import { FALLBACK_PRODUCTS } from "./fallback-catalog";
 
 export interface StorefrontProduct extends ProductRecord {
   product_variants: ProductVariantRecord[];
@@ -57,7 +58,29 @@ export interface StorefrontShellData {
   };
 }
 
+function hasPublicSupabaseEnv(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+}
+
+function hasAdminSupabaseEnv(): boolean {
+  return hasPublicSupabaseEnv() && Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+}
+
 export async function getPublicStoreConfig(): Promise<PublicStoreConfig> {
+  if (!hasAdminSupabaseEnv()) {
+    return {
+      storeName: "Unique Scales",
+      supportEmail: "support@example.com",
+      supportPhone: "",
+      currency: "PKR",
+      shippingRates: [],
+      paymentMethods: {},
+      ga4MeasurementId: null,
+      gscVerificationToken: null,
+    };
+  }
   try {
     const admin = createAdminSupabaseClient();
     const { data } = await admin
@@ -104,6 +127,10 @@ export async function getSiteContentMap(keys: string[]) {
       content: Record<string, unknown>;
     }
   >();
+
+  if (!hasPublicSupabaseEnv()) {
+    return map;
+  }
 
   try {
     const supabase = await createServerSupabaseClient();
@@ -169,6 +196,9 @@ export async function getStorefrontShellData(): Promise<StorefrontShellData> {
 }
 
 export async function getActiveProducts(): Promise<StorefrontProduct[]> {
+  if (!hasPublicSupabaseEnv()) {
+    return FALLBACK_PRODUCTS;
+  }
   try {
     const supabase = await createServerSupabaseClient();
     const { data } = await supabase
@@ -177,7 +207,7 @@ export async function getActiveProducts(): Promise<StorefrontProduct[]> {
       .eq("status", "active")
       .order("sort_order", { ascending: true });
 
-    return ((data ?? []) as StorefrontProduct[]).map((p) => ({
+    const list = ((data ?? []) as StorefrontProduct[]).map((p) => ({
       ...p,
       product_variants: [...(p.product_variants ?? [])].sort(
         (a, b) => a.sort_order - b.sort_order
@@ -186,9 +216,10 @@ export async function getActiveProducts(): Promise<StorefrontProduct[]> {
         (a, b) => a.sort_order - b.sort_order
       ),
     }));
+    return list.length > 0 ? list : FALLBACK_PRODUCTS;
   } catch (err) {
     console.error("getActiveProducts failed:", err);
-    return [];
+    return FALLBACK_PRODUCTS;
   }
 }
 
@@ -197,6 +228,14 @@ export async function getProductBySlug(slug: string): Promise<{
   reviews: PublicReview[];
   related: StorefrontProduct[];
 }> {
+  if (!hasPublicSupabaseEnv()) {
+    const product = FALLBACK_PRODUCTS.find((p) => p.slug === slug) ?? null;
+    const related = product
+      ? FALLBACK_PRODUCTS.filter((item) => item.id !== product.id)
+      : [];
+    return { product, reviews: [], related };
+  }
+
   const supabase = await createServerSupabaseClient();
   const { data } = await supabase
     .from("products")
@@ -238,6 +277,9 @@ export async function getProductBySlug(slug: string): Promise<{
 }
 
 export async function getPublishedPage(key: string) {
+  if (!hasPublicSupabaseEnv()) {
+    return null;
+  }
   try {
     const supabase = await createServerSupabaseClient();
     const { data } = await supabase

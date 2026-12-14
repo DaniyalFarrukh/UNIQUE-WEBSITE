@@ -22,15 +22,18 @@ export default async function ContactPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10">
-        <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+      <div className="rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6 sm:p-10">
+        <p className="text-[11.5px] font-medium uppercase tracking-[0.13em] text-[#0F0F0F]/55">
+          Support
+        </p>
+        <h1 className="mt-2 text-[32px] font-normal tracking-[-0.02em] text-[#0F0F0F]">
           {content.title || "Contact"}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-2 text-[14.5px] leading-relaxed text-[#0F0F0F]/70">
           {content.intro ||
             "Have a question about an order, product availability, or setup? Send us a message below."}
         </p>
-        <p className="mt-2 text-xs text-[var(--text-muted)]">
+        <p className="mt-2 text-[12.5px] text-[#0F0F0F]/55">
           Support email: {config.supportEmail}
           {config.supportPhone ? ` · Phone: ${config.supportPhone}` : ""}
         </p>

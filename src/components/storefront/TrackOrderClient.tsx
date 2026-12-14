@@ -64,17 +64,20 @@ export function TrackOrderClient({ initialOrder = "" }: { initialOrder?: string 
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
-        <h1 className="text-3xl font-medium tracking-tight text-[var(--text-primary)]">
+      <div className="rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] p-6 sm:p-8">
+        <p className="text-[11.5px] font-medium uppercase tracking-[0.13em] text-[#0F0F0F]/55">
+          Order Status
+        </p>
+        <h1 className="mt-2 text-[32px] font-normal tracking-[-0.02em] text-[#0F0F0F]">
           Track your order
         </h1>
-        <p className="mt-2 text-sm text-[var(--text-secondary)]">
+        <p className="mt-2 text-[14.5px] text-[#0F0F0F]/70">
           Enter your order number and the email address used at checkout.
         </p>
 
         <form onSubmit={handleLookup} className="mt-6 grid gap-4 sm:grid-cols-12 sm:items-end">
           <div className="sm:col-span-5">
-            <label htmlFor="trk-num" className="block text-xs font-medium text-[var(--text-secondary)]">
+            <label htmlFor="trk-num" className="block text-[12px] font-medium text-[#0F0F0F]/70">
               Order number
             </label>
             <input
@@ -84,11 +87,11 @@ export function TrackOrderClient({ initialOrder = "" }: { initialOrder?: string 
               value={orderNumber}
               onChange={(e) => setOrderNumber(e.target.value)}
               placeholder="CAL-261214-..."
-              className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm uppercase text-[var(--text-primary)]"
+              className="mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] uppercase text-[#0F0F0F]"
             />
           </div>
           <div className="sm:col-span-5">
-            <label htmlFor="trk-email" className="block text-xs font-medium text-[var(--text-secondary)]">
+            <label htmlFor="trk-email" className="block text-[12px] font-medium text-[#0F0F0F]/70">
               Email address
             </label>
             <input
@@ -98,14 +101,14 @@ export function TrackOrderClient({ initialOrder = "" }: { initialOrder?: string 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+              className="mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] text-[#0F0F0F]"
             />
           </div>
           <div className="sm:col-span-2">
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-[var(--color-brand)] px-4 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[var(--color-brand-hover)] disabled:opacity-60"
+              className="w-full rounded-[16px] bg-[#6784FE] px-4 py-2.5 text-[14px] font-medium text-[#FFFFFF] hover:bg-[#5570E0] disabled:opacity-60"
             >
               {loading ? "Checking" : "Track"}
             </button>
@@ -113,37 +116,37 @@ export function TrackOrderClient({ initialOrder = "" }: { initialOrder?: string 
         </form>
 
         {error && (
-          <p role="alert" className="mt-4 text-sm text-[#B91C1C]">
+          <p role="alert" className="mt-4 text-sm text-[#D93421]">
             {error}
           </p>
         )}
 
         {order && (
-          <div className="mt-8 space-y-6 border-t border-[var(--border-subtle)] pt-6">
-            <div className="grid gap-4 rounded-xl bg-[var(--bg-subtle)] p-4 sm:grid-cols-3">
+          <div className="mt-8 space-y-6 border-t border-[#E5E5E5] pt-6">
+            <div className="grid gap-4 rounded-[8px] bg-[#F7F7F7] p-4 sm:grid-cols-3">
               <div>
-                <p className="text-xs text-[var(--text-muted)]">Payment</p>
-                <p className="mt-0.5 text-sm font-medium capitalize text-[var(--text-primary)]">
+                <p className="text-xs text-[#0F0F0F]/55">Payment</p>
+                <p className="mt-0.5 text-sm font-medium capitalize text-[#0F0F0F]">
                   {order.payment_status.replace("_", " ")}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[var(--text-muted)]">Fulfilment</p>
-                <p className="mt-0.5 text-sm font-medium capitalize text-[var(--text-primary)]">
+                <p className="text-xs text-[#0F0F0F]/55">Fulfilment</p>
+                <p className="mt-0.5 text-sm font-medium capitalize text-[#0F0F0F]">
                   {order.fulfilment_status}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-[var(--text-muted)]">Tracking number</p>
-                <p className="mt-0.5 text-sm font-medium tabular-nums text-[var(--text-primary)]">
+                <p className="text-xs text-[#0F0F0F]/55">Tracking number</p>
+                <p className="mt-0.5 text-sm font-medium tabular-nums text-[#0F0F0F]">
                   {order.tracking_number || "Pending dispatch"}
                 </p>
               </div>
             </div>
 
             <div>
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">Items</h2>
-              <ul className="mt-2 divide-y divide-[var(--border-subtle)]">
+              <h2 className="text-sm font-medium text-[#0F0F0F]">Items</h2>
+              <ul className="mt-2 divide-y divide-[#E5E5E5]">
                 {order.order_items.map((item) => (
                   <li key={item.id} className="flex justify-between py-2.5 text-sm">
                     <span>
@@ -155,7 +158,7 @@ export function TrackOrderClient({ initialOrder = "" }: { initialOrder?: string 
                   </li>
                 ))}
               </ul>
-              <div className="mt-2 flex justify-between border-t border-[var(--border-subtle)] pt-2 text-sm font-semibold">
+              <div className="mt-2 flex justify-between border-t border-[#E5E5E5] pt-2 text-sm font-medium">
                 <span>Total</span>
                 <span className="tabular-nums">{formatPrice(order.total, order.currency)}</span>
               </div>
@@ -163,12 +166,12 @@ export function TrackOrderClient({ initialOrder = "" }: { initialOrder?: string 
 
             {order.events.length > 0 && (
               <div>
-                <h2 className="text-sm font-semibold text-[var(--text-primary)]">Timeline</h2>
-                <ol className="mt-3 space-y-2.5 text-xs text-[var(--text-secondary)]">
+                <h2 className="text-sm font-medium text-[#0F0F0F]">Timeline</h2>
+                <ol className="mt-3 space-y-2.5 text-xs text-[#0F0F0F]/70">
                   {order.events.map((ev) => (
                     <li key={ev.id} className="flex items-start justify-between gap-4">
                       <span>{ev.message}</span>
-                      <span className="shrink-0 tabular-nums text-[var(--text-muted)]">
+                      <span className="shrink-0 tabular-nums text-[#0F0F0F]/50">
                         {new Date(ev.created_at).toLocaleDateString()}
                       </span>
                     </li>

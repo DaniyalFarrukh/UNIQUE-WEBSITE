@@ -38,11 +38,14 @@ export function ContactFormClient() {
     }
   };
 
+  const inputCls =
+    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none";
+
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="block text-xs font-medium text-[var(--text-secondary)]">
+          <label htmlFor="contact-name" className="block text-[12px] font-medium text-[#0F0F0F]/70">
             Name
           </label>
           <input
@@ -51,11 +54,11 @@ export function ContactFormClient() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+            className={inputCls}
           />
         </div>
         <div>
-          <label htmlFor="contact-email" className="block text-xs font-medium text-[var(--text-secondary)]">
+          <label htmlFor="contact-email" className="block text-[12px] font-medium text-[#0F0F0F]/70">
             Email
           </label>
           <input
@@ -64,13 +67,13 @@ export function ContactFormClient() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+            className={inputCls}
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="contact-subject" className="block text-xs font-medium text-[var(--text-secondary)]">
+        <label htmlFor="contact-subject" className="block text-[12px] font-medium text-[#0F0F0F]/70">
           Subject
         </label>
         <input
@@ -79,12 +82,12 @@ export function ContactFormClient() {
           required
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+          className={inputCls}
         />
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-xs font-medium text-[var(--text-secondary)]">
+        <label htmlFor="contact-message" className="block text-[12px] font-medium text-[#0F0F0F]/70">
           Message
         </label>
         <textarea
@@ -94,14 +97,14 @@ export function ContactFormClient() {
           minLength={10}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm text-[var(--text-primary)]"
+          className={inputCls}
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="rounded-lg bg-[var(--color-brand)] px-6 py-2.5 text-sm font-medium text-[#FFFFFF] hover:bg-[var(--color-brand-hover)] disabled:opacity-60"
+        className="rounded-[16px] bg-[#6784FE] px-6 py-3 text-[14.5px] font-medium text-[#FFFFFF] hover:bg-[#5570E0] disabled:opacity-60"
       >
         {status === "submitting" ? "Sending..." : "Send message"}
       </button>
@@ -109,7 +112,7 @@ export function ContactFormClient() {
       {feedback && (
         <p
           role="status"
-          className={`text-sm ${status === "error" ? "text-[#B91C1C]" : "text-[var(--color-brand)]"}`}
+          className={`text-sm ${status === "error" ? "text-[#D93421]" : "text-[#6784FE]"}`}
         >
           {feedback}
         </p>
