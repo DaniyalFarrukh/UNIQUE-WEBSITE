@@ -91,9 +91,14 @@ export function AccountClient() {
           return;
         }
       } else {
+        const redirectBase =
+          process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
         const { data, error } = await supabase.auth.signUp({
           email: emailInput,
           password: passwordInput,
+          options: {
+            emailRedirectTo: `${redirectBase.replace(/\/$/, "")}/account`,
+          },
         });
         if (error) {
           setAuthError(error.message);
