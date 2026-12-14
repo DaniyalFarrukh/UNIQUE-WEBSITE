@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F2F6FC"/>
+  <defs>
+    <radialGradient id="floorShadow3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F1E38" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0F1E38" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steelTop" x1="190" y1="270" x2="610" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#E6EFFC"/>
+      <stop offset="100%" stop-color="#C8DAF4"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="400" cy="798" rx="236" ry="30" fill="url(#floorShadow3)"/>
+  <rect x="190" y="268" width="420" height="500" rx="38" fill="url(#steelTop)" stroke="#B6CBEB" stroke-width="2"/>
+  <rect x="212" y="290" width="376" height="330" rx="26" fill="#FFFFFF" stroke="#DCE6F5" stroke-width="1.5"/>
+  <circle cx="400" cy="455" r="88" stroke="#BFDBFE" stroke-width="2" stroke-dasharray="4 6"/>
+  <circle cx="400" cy="455" r="5" fill="#1D4ED8"/>
+
+  <rect x="220" y="644" width="360" height="96" rx="20" fill="#0F1E38"/>
+  <text x="248" y="688" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500">142 g</text>
+  <text x="248" y="718" fill="#93C5FD" font-family="Inter, Arial, sans-serif" font-size="14">198 kcal · 16.4g P · 22g C</text>
+  <rect x="492" y="672" width="64" height="34" rx="17" fill="#1D4ED8"/>
+  <text x="524" y="694" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500">TARE</text>
+</svg>

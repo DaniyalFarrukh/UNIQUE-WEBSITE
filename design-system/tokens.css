@@ -1,0 +1,68 @@
+:root {
+  /* Default / Admin Chrome (Monochrome Gallery — untouched) */
+  --bg-canvas: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F3F3;
+  --bg-pill: rgba(238, 238, 238, 0.94);
+
+  --text-primary: #202020;
+  --text-secondary: #5A5A5A;
+  --text-muted: #757575;
+
+  --color-brand: #202020;
+  --color-brand-hover: #363636;
+  --color-brand-navy: #202020;
+  --color-brand-navy-deep: #141414;
+  --color-brand-soft: #EEEEEE;
+  --color-accent: #1D4ED8;
+  --color-accent-plum: #0EA5E9;
+  --color-buy: #202020;
+  --color-buy-hover: #363636;
+  --color-buy-ink: #FFFFFF;
+
+  --border-subtle: #E6E6E6;
+  --border-strong: #D4D4D4;
+
+  --status-success: #202020;
+  --status-warning: #8A5A19;
+  --status-danger: #B42318;
+
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-card: 1.5rem;
+  --radius-hero: 1.75rem;
+  --radius-pill: 9999px;
+
+  /* Admin Chrome */
+  --admin-canvas: #FAFAFA;
+  --admin-sidebar: #FFFFFF;
+  --admin-card: #FFFFFF;
+  --admin-border: #E6E6E6;
+  --admin-text-muted: #666666;
+}
+
+/* Storefront Blue & White Theme (Unique Scales) */
+.storefront-theme {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F6FC;
+  --bg-pill: rgba(234, 241, 251, 0.94);
+
+  --text-primary: #0F1E38;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  --color-brand: #1D4ED8;
+  --color-brand-hover: #1E40AF;
+  --color-brand-navy: #0F1E38;
+  --color-brand-navy-deep: #091326;
+  --color-brand-soft: #DBEAFE;
+  --color-accent: #1D4ED8;
+  --color-accent-plum: #0EA5E9;
+  --color-buy: #1D4ED8;
+  --color-buy-hover: #1E40AF;
+  --color-buy-ink: #FFFFFF;
+
+  --border-subtle: #CBD9EE;
+  --border-strong: #94B0DA;
+}
