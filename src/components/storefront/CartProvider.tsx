@@ -133,7 +133,7 @@ export function CartProvider({
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="flex h-full w-full max-w-md flex-col bg-[#FFFFFF] shadow-[0_4px_20px_rgba(0,0,0,0.18)]"
+            className="flex h-full w-full max-w-md flex-col bg-[#FFFFFF] pt-[env(safe-area-inset-top)] shadow-[0_4px_20px_rgba(0,0,0,0.18)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[#E5E5E5] px-6 py-5">
@@ -153,7 +153,7 @@ export function CartProvider({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-6 py-5">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <div className="mb-3 rounded-full bg-[#F7F7F7] p-4">
@@ -225,7 +225,7 @@ export function CartProvider({
             </div>
 
             {items.length > 0 && (
-              <div className="border-t border-[#E5E5E5] bg-[#F7F7F7] px-6 py-5">
+              <div className="border-t border-[#E5E5E5] bg-[#F7F7F7] px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5">
                 <div className="flex items-center justify-between text-[14px]">
                   <span className="text-[#0F0F0F]/70">Estimated subtotal</span>
                   <span className="text-[16px] font-medium tabular-nums text-[#0F0F0F]">

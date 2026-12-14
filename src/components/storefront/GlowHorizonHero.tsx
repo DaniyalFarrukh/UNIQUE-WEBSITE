@@ -24,13 +24,16 @@ export function GlowHorizonHero({
     el.muted = true;
     el.defaultMuted = true;
     el.volume = 0;
+    el.setAttribute("muted", "");
+    el.setAttribute("playsinline", "");
+    el.setAttribute("webkit-playsinline", "");
     el.play().catch(() => {
-      // Ignore autoplay restrictions
+      // Ignore autoplay restrictions (e.g., iOS Low Power Mode)
     });
   }, []);
 
   return (
-    <section className="relative flex min-h-[520px] w-full flex-col justify-center overflow-hidden bg-[#0F0F0F] pt-16 text-[#FFFFFF] md:aspect-video md:min-h-[480px] md:max-h-[100vh]">
+    <section className="relative flex min-h-[76svh] w-full flex-col justify-center overflow-hidden bg-[#0F0F0F] pt-16 text-[#FFFFFF] sm:min-h-[540px] md:aspect-video md:min-h-[480px] md:max-h-[100svh]">
       {/* Silent Autoplaying 16:9 Hero Video Only */}
       <div
         aria-hidden="true"

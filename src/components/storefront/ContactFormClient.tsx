@@ -39,7 +39,7 @@ export function ContactFormClient() {
   };
 
   const inputCls =
-    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none";
+    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-base text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none sm:text-[14px]";
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">

@@ -155,7 +155,7 @@ export function CheckoutClient({
   };
 
   const inputCls =
-    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] text-[#0F0F0F] placeholder:text-[#0F0F0F]/45 focus:border-[#0F0F0F] focus:outline-none";
+    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-base text-[#0F0F0F] placeholder:text-[#0F0F0F]/45 focus:border-[#0F0F0F] focus:outline-none sm:text-[14px]";
 
   if (items.length === 0) {
     return (
@@ -412,7 +412,7 @@ export function CheckoutClient({
                 value={discountInput}
                 onChange={(e) => setDiscountInput(e.target.value)}
                 placeholder="Enter code"
-                className="min-w-0 flex-1 rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3 py-2 text-[14px] uppercase text-[#0F0F0F]"
+                className="min-w-0 flex-1 rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3 py-2 text-base uppercase text-[#0F0F0F] sm:text-[14px]"
               />
               <button
                 type="submit"

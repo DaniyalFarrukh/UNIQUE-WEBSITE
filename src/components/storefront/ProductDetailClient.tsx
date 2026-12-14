@@ -160,10 +160,10 @@ export function ProductDetailClient({
   };
 
   const inputCls =
-    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3 py-2 text-[14px] text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none";
+    "mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3 py-2.5 text-base text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none sm:py-2 sm:text-[14px]";
 
   return (
-    <div className="bg-[#FFFFFF] pb-24 md:pb-14">
+    <div className="bg-[#FFFFFF] pb-28 md:pb-14">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-8">
         <ol className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#0F0F0F]/55">
@@ -1162,7 +1162,7 @@ export function ProductDetailClient({
 
       {/* Sticky Mobile Add-To-Cart Bar */}
       {selectedVariant && (
-        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[#E5E5E5] bg-[#FFFFFF] px-4 py-3 shadow-lg md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[#E5E5E5] bg-[#FFFFFF]/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-lg backdrop-blur-md md:hidden">
           <div className="min-w-0">
             <p className="truncate text-xs font-medium text-[#0F0F0F]/60">{product.title}</p>
             <p className="text-base font-medium tabular-nums text-[#0F0F0F]">

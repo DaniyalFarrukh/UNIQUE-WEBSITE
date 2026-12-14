@@ -45,7 +45,7 @@ function HeaderBar({ shell }: { shell: StorefrontShellData }) {
     <header
       className={`${
         isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
-      } z-40 w-full transition-colors duration-300 ${
+      } z-40 w-full pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
         transparentOverHero
           ? "bg-gradient-to-b from-[#0F0F0F]/55 to-transparent"
           : isSolidWhite
@@ -111,26 +111,26 @@ function HeaderBar({ shell }: { shell: StorefrontShellData }) {
             <Link
               href="/shop"
               aria-label="Browse all scales"
-              className={`hidden h-9 w-9 items-center justify-center rounded-full transition-colors sm:inline-flex sm:h-10 sm:w-10 ${inkCls} ${iconHoverCls}`}
+              className={`hidden h-10 w-10 items-center justify-center rounded-full transition-colors sm:inline-flex ${inkCls} ${iconHoverCls}`}
             >
-              <Search className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" strokeWidth={1.5} />
+              <Search className="h-[19px] w-[19px]" strokeWidth={1.5} />
             </Link>
 
             <Link
               href="/account"
               aria-label="Customer account"
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors sm:h-10 sm:w-10 ${inkCls} ${iconHoverCls}`}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors sm:h-10 sm:w-10 ${inkCls} ${iconHoverCls}`}
             >
-              <User className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" strokeWidth={1.5} />
+              <User className="h-[19px] w-[19px]" strokeWidth={1.5} />
             </Link>
 
             <button
               type="button"
               onClick={openCart}
               aria-label={`Open cart (${totalCount} items)`}
-              className={`relative inline-flex h-9 items-center gap-1 rounded-full px-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6784FE] sm:h-10 sm:px-2.5 ${inkCls} ${iconHoverCls}`}
+              className={`relative inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6784FE] sm:h-10 sm:min-w-0 sm:px-2.5 ${inkCls} ${iconHoverCls}`}
             >
-              <ShoppingBag className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" strokeWidth={1.5} />
+              <ShoppingBag className="h-[19px] w-[19px]" strokeWidth={1.5} />
               {totalCount > 0 && (
                 <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6784FE] px-1.5 text-[11px] font-medium tabular-nums text-[#FFFFFF]">
                   {totalCount}
@@ -143,7 +143,7 @@ function HeaderBar({ shell }: { shell: StorefrontShellData }) {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={mobileMenuOpen}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors sm:h-10 sm:w-10 lg:hidden ${inkCls} ${iconHoverCls}`}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors sm:h-10 sm:w-10 lg:hidden ${inkCls} ${iconHoverCls}`}
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" strokeWidth={1.5} />
@@ -182,7 +182,7 @@ function HeaderBar({ shell }: { shell: StorefrontShellData }) {
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
             style={{ willChange: "transform, opacity" }}
             aria-label="Mobile navigation"
-            className="border-b border-[#E5E5E5] bg-[#FFFFFF] px-4 pb-5 pt-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)] lg:hidden"
+            className="max-h-[calc(100svh-66px)] overflow-y-auto overscroll-contain border-b border-[#E5E5E5] bg-[#FFFFFF] px-4 pb-5 pt-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)] lg:hidden"
           >
             <ul className="divide-y divide-[#EFEFEF]">
               <li>
@@ -246,6 +246,8 @@ function HeaderBar({ shell }: { shell: StorefrontShellData }) {
 }
 
 function FooterSection({ shell }: { shell: StorefrontShellData }) {
+  const pathname = usePathname();
+  const hasStickyProductBar = pathname?.startsWith("/products/");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -330,7 +332,7 @@ function FooterSection({ shell }: { shell: StorefrontShellData }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your Email"
-                  className="min-w-0 flex-1 bg-transparent text-[14px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-base text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 focus:outline-none sm:text-[14px]"
                 />
                 <button
                   type="submit"
@@ -463,7 +465,13 @@ function FooterSection({ shell }: { shell: StorefrontShellData }) {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="border-t border-[#4E4E4E]/60">
+      <div
+        className={`border-t border-[#4E4E4E]/60 ${
+          hasStickyProductBar
+            ? "pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-[env(safe-area-inset-bottom)]"
+            : "pb-[env(safe-area-inset-bottom)]"
+        }`}
+      >
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-4 py-6 text-[12.5px] text-[#FFFFFF]/55 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p>
             © {new Date().getFullYear()} {shell.config.storeName} — All rights reserved. Currency:{" "}

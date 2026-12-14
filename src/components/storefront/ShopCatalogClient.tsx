@@ -97,7 +97,7 @@ export function ShopCatalogClient({
             id="shop-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="rounded-[12px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2 text-[13.5px] text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none"
+            className="min-h-[40px] rounded-[12px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2 text-base text-[#0F0F0F] focus:border-[#0F0F0F] focus:outline-none sm:text-[13.5px]"
           >
             <option value="featured">Featured</option>
             <option value="price_asc">Price: low to high</option>

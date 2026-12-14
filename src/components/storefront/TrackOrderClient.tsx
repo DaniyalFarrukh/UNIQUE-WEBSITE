@@ -87,7 +87,7 @@ export function TrackOrderClient({ initialOrder = "" }: { initialOrder?: string 
               value={orderNumber}
               onChange={(e) => setOrderNumber(e.target.value)}
               placeholder="CAL-261214-..."
-              className="mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] uppercase text-[#0F0F0F]"
+              className="mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-base uppercase text-[#0F0F0F] sm:text-[14px]"
             />
           </div>
           <div className="sm:col-span-5">
@@ -101,7 +101,7 @@ export function TrackOrderClient({ initialOrder = "" }: { initialOrder?: string 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] text-[#0F0F0F]"
+              className="mt-1 w-full rounded-[10px] border border-[#C9C9C9] bg-[#FFFFFF] px-3.5 py-2.5 text-base text-[#0F0F0F] sm:text-[14px]"
             />
           </div>
           <div className="sm:col-span-2">
